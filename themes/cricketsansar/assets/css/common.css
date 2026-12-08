@@ -1,0 +1,712 @@
+/**
+ * Cricket Sansar: parts shared by several pages (Trust Strip, Shop by Brand).
+ */
+
+/* ==========================================================================
+   Helpers: show an element on desktop or on mobile only
+   ========================================================================== */
+.cs-mobile-only {
+	display: none;
+}
+
+@media (max-width: 640px) {
+	.cs-desktop-only {
+		display: none;
+	}
+
+	.cs-mobile-only {
+		display: inline-flex;
+	}
+}
+
+/* ==========================================================================
+   Trust Strip
+   ========================================================================== */
+.cs-trust {
+	padding-block: 40px;
+	background: var(--cs-white);
+	border-top: 1px solid var(--cs-line);
+	border-bottom: 1px solid var(--cs-line);
+}
+
+.cs-trust__list {
+	display: flex;
+}
+
+.cs-trust__item {
+	display: flex;
+	flex: 1 1 0;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+.cs-trust__item + .cs-trust__item {
+	padding-left: 24px;
+	border-left: 1px solid var(--cs-line);
+}
+
+.cs-trust__icon {
+	display: flex;
+	flex-shrink: 0;
+	color: var(--cs-red);
+}
+
+.cs-trust__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	line-height: normal;
+	white-space: nowrap;
+}
+
+.cs-trust__text strong {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--cs-ink);
+}
+
+.cs-trust__text span {
+	overflow: hidden;
+	font-size: 14px;
+	color: var(--cs-muted);
+	text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Shop by Brand
+   ========================================================================== */
+.cs-brands {
+	position: relative;
+	padding-block: 112px;
+	overflow: hidden;
+	color: var(--cs-white);
+	background: linear-gradient(180deg, #0b1545 0%, #1a1355 50%, #050d2e 100%);
+}
+
+/* Blurred red glow behind the logo rows. */
+.cs-brands::before {
+	content: "";
+	position: absolute;
+	top: 330px;
+	left: 50%;
+	width: 1100px;
+	height: 420px;
+	margin-left: -550px;
+	background: rgba(200, 16, 46, 0.28);
+	border-radius: 50%;
+	filter: blur(110px);
+	pointer-events: none;
+}
+
+.cs-brands__intro {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-bottom: 56px;
+	text-align: center;
+}
+
+.cs-brands__eyebrow {
+	margin: 0 0 10px;
+	font-size: 14px;
+	line-height: normal;
+	letter-spacing: 1.96px;
+	color: var(--cs-white);
+}
+
+.cs-brands__eyebrow::before,
+.cs-brands__eyebrow::after {
+	content: "";
+	width: 28px;
+	height: 3px;
+	background: var(--cs-red);
+}
+
+.cs-brands .cs-brands__title {
+	justify-content: center;
+	margin-bottom: 20px;
+	color: var(--cs-white);
+}
+
+.cs-brands__text {
+	font-size: 18px;
+	line-height: 28px;
+	color: rgba(255, 255, 255, 0.75);
+}
+
+.cs-brands__marquee {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.cs-brands__row {
+	position: relative;
+	overflow: hidden;
+}
+
+.cs-brands__row::before,
+.cs-brands__row::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	z-index: 1;
+	width: 280px;
+	pointer-events: none;
+}
+
+.cs-brands__row::before {
+	left: 0;
+	background: linear-gradient(90deg, #130f45 0%, rgba(19, 15, 69, 0) 100%);
+}
+
+.cs-brands__row::after {
+	right: 0;
+	background: linear-gradient(270deg, #130f45 0%, rgba(19, 15, 69, 0) 100%);
+}
+
+.cs-brands__track {
+	display: flex;
+	width: max-content;
+}
+
+/* Spacing as margin, not gap, so one third of the track is exactly one loop. */
+.cs-brands__track li {
+	margin-right: 20px;
+}
+
+.cs-brands__row--left .cs-brands__track {
+	--cs-start: -120px;
+	animation: cs-marquee-left var(--cs-duration, 48s) linear infinite;
+}
+
+.cs-brands__row--right .cs-brands__track {
+	--cs-start: -280px;
+	animation: cs-marquee-right var(--cs-duration, 48s) linear infinite;
+}
+
+.cs-brands__row:hover .cs-brands__track,
+.cs-brands__row:focus-within .cs-brands__track {
+	animation-play-state: paused;
+}
+
+@keyframes cs-marquee-left {
+	from {
+		transform: translateX(var(--cs-start));
+	}
+
+	to {
+		transform: translateX(calc(var(--cs-start) - 100% / 3));
+	}
+}
+
+@keyframes cs-marquee-right {
+	from {
+		transform: translateX(calc(var(--cs-start) - 100% / 3));
+	}
+
+	to {
+		transform: translateX(var(--cs-start));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cs-brands__row--left .cs-brands__track,
+	.cs-brands__row--right .cs-brands__track {
+		animation: none;
+		transform: translateX(var(--cs-start));
+	}
+}
+
+.cs-brands__card {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 300px;
+	height: 132px;
+	background: var(--cs-white);
+	border-radius: var(--cs-radius-lg);
+}
+
+.cs-brands__card .cs-brand__logo {
+	width: 211px;
+	height: 100px;
+}
+
+/* ==========================================================================
+   Responsive: Trust Strip, Shop by Brand
+   ========================================================================== */
+@media (max-width: 1440px) {
+	.cs-trust__text span {
+		font-size: 13px;
+	}
+}
+
+@media (max-width: 1280px) {
+	.cs-trust__list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px;
+	}
+	.cs-trust__item + .cs-trust__item {
+		padding-left: 0;
+		border-left: 0;
+	}
+}
+
+@media (max-width: 1024px) {
+	.cs-brands {
+		padding-block: 80px;
+	}
+	.cs-brands__row::before,
+	.cs-brands__row::after {
+		width: 120px;
+	}
+}
+
+@media (max-width: 640px) {
+	/* Trust Strip */
+	.cs-trust {
+		padding-block: 28px;
+	}
+	.cs-trust__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px 12px;
+	}
+	.cs-trust__item--desktop {
+		display: none;
+	}
+	.cs-trust__item {
+		gap: 10px;
+	}
+	.cs-trust__icon {
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		background: var(--cs-red-tint);
+		border-radius: var(--cs-radius);
+	}
+	.cs-trust__text {
+		gap: 1px;
+	}
+	.cs-trust__text strong {
+		overflow: hidden;
+		font-size: 14px;
+		text-overflow: ellipsis;
+	}
+	.cs-trust__text span {
+		font-size: 12px;
+	}
+	/* Shop by Brand */
+	.cs-brands {
+		padding-block: 56px;
+	}
+	.cs-brands::before,
+	.cs-brands__eyebrow::after,
+	.cs-brands__row::before,
+	.cs-brands__row::after {
+		display: none;
+	}
+	.cs-brands__intro {
+		margin-bottom: 24px;
+	}
+	.cs-brands__eyebrow {
+		font-size: 12px;
+		letter-spacing: 1.68px;
+	}
+	.cs-brands .cs-brands__title {
+		margin-bottom: 24px;
+	}
+	.cs-brands__text {
+		max-width: 358px;
+		font-size: 14px;
+		line-height: 22px;
+		color: #bfbdd1;
+	}
+	.cs-brands__marquee {
+		gap: 8px;
+	}
+	.cs-brands__track li {
+		margin-right: 8px;
+	}
+	.cs-brands__row--left .cs-brands__track {
+		--cs-start: -30px;
+	}
+	.cs-brands__row--right .cs-brands__track {
+		--cs-start: -70px;
+	}
+	.cs-brands__card {
+		width: 92px;
+		height: 48px;
+		padding: 8px 10px;
+		border-radius: var(--cs-radius);
+	}
+	.cs-brands__card .cs-brand__logo {
+		width: 72px;
+		height: 32px;
+	}
+}
+
+/* ==========================================================================
+   Shop by Brand: heading and brand cards (shared part)
+   ========================================================================== */
+.cs-brands .cs-brands__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	font-size: 48px;
+	font-weight: 900;
+	line-height: 52px;
+	letter-spacing: -0.48px;
+	text-transform: uppercase;
+}
+
+.cs-brands .cs-brands__title .cs-hl {
+	padding: 0 10px;
+}
+
+/* Whole logo inside the card (the header tiles crop theirs with cover). */
+.cs-brands__card .cs-brands__img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* Brand without a logo: its name as text. */
+.cs-brands__name {
+	padding-inline: 16px;
+	font-size: 26px;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.52px;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--cs-ink);
+}
+
+@media (max-width: 640px) {
+	.cs-brands .cs-brands__title {
+		gap: 6px 8px;
+		font-size: 24px;
+		line-height: 30px;
+		letter-spacing: -0.24px;
+	}
+
+	.cs-brands .cs-brands__title .cs-hl {
+		padding: 0 6px;
+	}
+
+	.cs-brands__name {
+		padding-inline: 4px;
+		font-size: 11px;
+		letter-spacing: 0;
+	}
+}
+
+/* ==========================================================================
+   Product card (woocommerce/content-product.php), shared by every product list
+   ========================================================================== */
+.cs-card.product {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background: var(--cs-white);
+	border: 1px solid var(--cs-line);
+	border-radius: var(--cs-radius);
+}
+
+.cs-card__media {
+	position: relative;
+	height: 300px;
+	background: #efeff1;
+}
+
+.cs-card__media .cs-card__img {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: contain;
+}
+
+.cs-card__badge {
+	display: none;
+}
+
+.cs-card__wish {
+	position: absolute;
+	top: 12px;
+	right: 10.2px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	color: var(--cs-ink);
+	background: var(--cs-white);
+	border-radius: var(--cs-radius-pill);
+}
+
+.cs-card__wish:hover {
+	color: var(--cs-red);
+}
+
+.cs-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 16px;
+}
+
+.cs-card__cat {
+	font-size: 12px;
+	font-weight: 700;
+	line-height: normal;
+	letter-spacing: 0.96px;
+	text-transform: uppercase;
+	color: var(--cs-red);
+}
+
+.cs-card__title {
+	display: -webkit-box;
+	overflow: hidden;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 22px;
+	letter-spacing: normal;
+	color: var(--cs-ink);
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* The title link covers the whole card. */
+.cs-card__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.cs-card__link:hover {
+	color: var(--cs-ink);
+}
+
+.cs-card:hover .cs-card__title {
+	color: var(--cs-red);
+}
+
+.cs-card__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	line-height: normal;
+}
+
+.cs-card__now {
+	font-size: 18px;
+	font-weight: 800;
+	color: var(--cs-ink);
+}
+
+.cs-card__was {
+	font-size: 14px;
+	color: var(--cs-muted);
+}
+
+.cs-card__save {
+	padding: 2px 6px;
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--cs-red);
+	background: rgba(200, 16, 46, 0.1);
+	border-radius: 4px;
+}
+
+.cs-card__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding-top: 10px;
+	border-top: 1px solid var(--cs-line);
+}
+
+.cs-card__stock {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: normal;
+	color: #1e9e5a;
+}
+
+.cs-card__stock::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	background: currentColor;
+	border-radius: 50%;
+}
+
+.cs-card__stock--out {
+	color: var(--cs-muted);
+}
+
+.cs-card__view {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: normal;
+	letter-spacing: 0.96px;
+	text-transform: uppercase;
+	color: var(--cs-ink);
+}
+
+.cs-card__add,
+.cs-card .added_to_cart {
+	display: none;
+}
+
+.cs-card__new {
+	display: none;
+}
+
+@media (max-width: 640px) {
+	.cs-card.product {
+		gap: 10px;
+		padding-bottom: 12px;
+		border-radius: 16px;
+	}
+
+	.cs-card__media {
+		height: 170px;
+		background: var(--cs-bg);
+	}
+
+	.cs-card__badge {
+		position: absolute;
+		top: 8px;
+		left: 8px;
+		z-index: 2;
+		display: block;
+		padding: 3px 8px;
+		font-size: 12px;
+		font-weight: 700;
+		line-height: normal;
+		color: var(--cs-white);
+		background: var(--cs-red);
+		border-radius: 100px;
+	}
+
+	.cs-card__wish {
+		top: 8px;
+		right: 8px;
+		width: 30px;
+		height: 30px;
+	}
+
+	.cs-card__body {
+		gap: 4px;
+		padding: 0 12px;
+	}
+
+	.cs-card__cat {
+		font-size: 10px;
+		letter-spacing: 0.8px;
+	}
+
+	.cs-card__title {
+		font-size: 14px;
+		line-height: 18px;
+	}
+
+	.cs-card__price {
+		gap: 6px;
+		padding-top: 4px;
+	}
+
+	.cs-card__now {
+		font-size: 16px;
+		font-weight: 700;
+	}
+
+	.cs-card__was {
+		font-size: 12px;
+	}
+
+	.cs-card__save,
+	.cs-card__view {
+		display: none;
+	}
+
+	.cs-card__foot {
+		padding-top: 6px;
+		border-top: 0;
+	}
+
+	.cs-card__stock {
+		gap: 5px;
+		color: #1f994d;
+	}
+
+	.cs-card__stock::before {
+		width: 6px;
+		height: 6px;
+	}
+
+	.cs-card__add {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		color: var(--cs-white);
+		background: var(--cs-ink);
+		border-radius: 100px;
+	}
+
+	.cs-card__add:hover {
+		color: var(--cs-white);
+		background: var(--cs-red);
+	}
+
+	.cs-card__add.loading {
+		opacity: 0.5;
+	}
+}
+
+/* WooCommerce gives loop titles padding: .5em 0; the card title has none. */
+.cs-products .cs-card.product .cs-card__title {
+	margin: 0;
+	padding: 0;
+}
+
+.cs-card__price {
+	line-height: 22px;
+}
+
+/* The rupee sign uses a fallback font that would make the price row taller. */
+@media (min-width: 641px) {
+	.cs-card__price {
+		flex-wrap: nowrap;
+		height: 23px;
+	}
+}

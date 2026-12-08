@@ -1,0 +1,32 @@
+# WordPress temporary and cache folders
+/upgrade/
+/upgrade-temp-backup/
+/cache/
+/backups/
+/backup*/
+/ai1wm-backups/
+
+# Local by Flywheel helper (local machine only)
+/mu-plugins/local-by-flywheel-live-link-helper.php
+
+# WooCommerce logs and protected customer downloads
+/uploads/wc-logs/
+/uploads/woocommerce_uploads/
+
+# Logs, dumps and secrets
+*.log
+*.sql
+*.sql.gz
+*.wpress
+*.zip
+*.bak
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/

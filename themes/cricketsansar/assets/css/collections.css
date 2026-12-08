@@ -1,0 +1,665 @@
+/**
+ * Cricket Sansar: All Collections page (intro banner and directory).
+ * Desktop values follow the 1920 Figma frame, mobile values the 390 frame.
+ */
+
+/* ==========================================================================
+   Intro banner
+   ========================================================================== */
+.cs-cintro {
+	position: relative;
+	padding-block: 72px 64px;
+	overflow: hidden;
+	color: var(--cs-white);
+	background: var(--cs-ink);
+}
+
+.cs-cintro__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Keeps the Figma crop of the bundled photo. */
+.cs-cintro__img--design {
+	object-position: 50% 87%;
+}
+
+.cs-cintro::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(180deg, rgba(10, 6, 26, 0) 55%, rgba(10, 6, 26, 0.75) 100%),
+		linear-gradient(90deg, rgba(10, 6, 26, 0.65) 0%, rgba(10, 6, 26, 0.35) 47.316%, rgba(10, 6, 26, 0.65) 100%),
+		linear-gradient(90deg, rgba(10, 6, 26, 0.55) 0%, rgba(10, 6, 26, 0.55) 100%);
+}
+
+.cs-cintro__inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+}
+
+.cs-cintro__crumbs {
+	display: flex;
+	gap: 10px;
+	font-size: 14px;
+	line-height: normal;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.cs-cintro__crumbs a {
+	font-weight: 500;
+}
+
+.cs-cintro__crumbs a:hover {
+	color: var(--cs-white);
+}
+
+.cs-cintro__crumbs [aria-current] {
+	font-weight: 600;
+}
+
+.cs-cintro__top {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 48px;
+}
+
+.cs-cintro__titles {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+
+.cs-cintro__eyebrow {
+	margin: 0;
+	font-size: 14px;
+	line-height: normal;
+	letter-spacing: 1.96px;
+	color: var(--cs-white);
+}
+
+.cs-cintro__eyebrow::before {
+	width: 28px;
+	height: 3px;
+	background: var(--cs-red);
+}
+
+.cs-cintro__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	font-size: 48px;
+	font-weight: 900;
+	line-height: 52px;
+	letter-spacing: -0.48px;
+	text-transform: uppercase;
+	color: var(--cs-white);
+}
+
+.cs-cintro__title .cs-hl {
+	padding: 0 10px;
+}
+
+.cs-cintro__side {
+	display: flex;
+	flex: 0 0 520px;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.cs-cintro__text {
+	font-size: 16px;
+	line-height: 26px;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.cs-cintro__stats {
+	display: flex;
+	gap: 40px;
+	line-height: normal;
+}
+
+.cs-cintro__stats li {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.cs-cintro__stats strong {
+	font-size: 32px;
+	font-weight: 900;
+	letter-spacing: -0.64px;
+}
+
+.cs-cintro__stats span {
+	font-size: 14px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+/* Jump to chips */
+.cs-cintro__jump {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.cs-cintro__jump-label {
+	flex-shrink: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: normal;
+	text-transform: capitalize;
+}
+
+.cs-cintro__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.cs-cintro__chip {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 16px 6px 6px;
+	line-height: normal;
+	color: var(--cs-ink);
+	white-space: nowrap;
+	background: var(--cs-white);
+	border-radius: var(--cs-radius-pill);
+	transition: background var(--cs-ease);
+}
+
+.cs-cintro__chip:hover {
+	color: var(--cs-ink);
+	background: var(--cs-red-tint);
+}
+
+.cs-cintro__avatar {
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+	overflow: hidden;
+	background: #efeff1;
+	border-radius: 50%;
+}
+
+.cs-cintro__avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.cs-cintro__chip-name {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.cs-cintro__chip-count {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--cs-muted);
+}
+
+/* ==========================================================================
+   Collections directory
+   ========================================================================== */
+.cs-dir {
+	padding-block: 72px 112px;
+	background: var(--cs-bg);
+}
+
+.cs-dir__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.cs-dir__card {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding: 12px 12px 24px;
+	background: var(--cs-white);
+	border-radius: 24px;
+	/* Leave room for the sticky header when jumping to a card. */
+	scroll-margin-top: 160px;
+}
+
+.cs-dir__media {
+	position: relative;
+	display: block;
+	height: 300px;
+	overflow: hidden;
+	background: #efeff1;
+	border-radius: 16px;
+}
+
+.cs-dir__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.4s ease;
+}
+
+.cs-dir__card:hover .cs-dir__media img {
+	transform: scale(1.04);
+}
+
+.cs-dir__count {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	padding: 6px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: normal;
+	color: var(--cs-ink);
+	background: var(--cs-white);
+	border-radius: var(--cs-radius-pill);
+}
+
+.cs-dir__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 16px;
+	padding-inline: 12px;
+}
+
+.cs-dir__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	line-height: normal;
+}
+
+.cs-dir__name {
+	flex: 1;
+	min-width: 0;
+	font-size: 28px;
+	font-weight: 900;
+	line-height: normal;
+	letter-spacing: -0.56px;
+	text-transform: uppercase;
+	color: var(--cs-ink);
+}
+
+.cs-dir__name a:hover {
+	color: var(--cs-red);
+}
+
+.cs-dir__num {
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.84px;
+	color: var(--cs-red);
+}
+
+.cs-dir__shopall {
+	display: none;
+}
+
+.cs-dir__subs a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-block: 12px;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: normal;
+	color: var(--cs-ink);
+	border-top: 1px solid var(--cs-line);
+}
+
+.cs-dir__subs a .cs-icon {
+	flex-shrink: 0;
+	color: var(--cs-muted);
+	transition: transform var(--cs-ease), color var(--cs-ease);
+}
+
+.cs-dir__subs a:hover {
+	color: var(--cs-red);
+}
+
+.cs-dir__subs a:hover .cs-icon {
+	color: var(--cs-red);
+	transform: translateX(3px);
+}
+
+.cs-dir__btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: auto;
+	padding-block: 14px;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: normal;
+	color: var(--cs-white);
+	background: var(--cs-ink);
+	border-radius: 100px;
+	transition: background var(--cs-ease);
+}
+
+.cs-dir__btn:hover {
+	color: var(--cs-white);
+	background: var(--cs-red);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1280px) {
+	.cs-cintro__side {
+		flex-basis: 420px;
+	}
+
+	.cs-dir__name {
+		font-size: 24px;
+	}
+}
+
+@media (max-width: 1024px) {
+	.cs-cintro__top {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 24px;
+	}
+
+	.cs-cintro__side {
+		flex-basis: auto;
+		max-width: 600px;
+	}
+
+	.cs-dir {
+		padding-block: 56px 80px;
+	}
+
+	.cs-dir__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.cs-dir__card {
+		scroll-margin-top: 200px;
+	}
+}
+
+@media (max-width: 640px) {
+	/* Intro banner */
+	.cs-cintro {
+		padding-block: 32px 28px;
+	}
+
+	.cs-cintro__img--design {
+		object-position: 50% 50%;
+	}
+
+	.cs-cintro::after {
+		background:
+			linear-gradient(180deg, rgba(10, 6, 26, 0) 40%, rgba(10, 6, 26, 0.8) 100%),
+			linear-gradient(90deg, rgba(10, 6, 26, 0.66) 0%, rgba(10, 6, 26, 0.66) 100%);
+	}
+
+	.cs-cintro__inner,
+	.cs-cintro__top,
+	.cs-cintro__side {
+		gap: 16px;
+	}
+
+	.cs-cintro__crumbs {
+		gap: 8px;
+		font-size: 12px;
+		color: var(--cs-white);
+	}
+
+	.cs-cintro__crumbs a,
+	.cs-cintro__crumbs [aria-hidden] {
+		opacity: 0.75;
+	}
+
+	.cs-cintro__eyebrow {
+		font-size: 12px;
+		letter-spacing: 1.68px;
+	}
+
+	.cs-cintro__title {
+		gap: 6px 8px;
+		font-size: 28px;
+		line-height: 34px;
+		letter-spacing: -0.28px;
+	}
+
+	.cs-cintro__title .cs-hl {
+		padding: 0 6px;
+	}
+
+	.cs-cintro__text {
+		font-size: 14px;
+		line-height: 22px;
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.cs-cintro__stats {
+		gap: 28px;
+	}
+
+	.cs-cintro__stats li {
+		gap: 0;
+	}
+
+	.cs-cintro__stats strong {
+		font-size: 24px;
+		letter-spacing: 0;
+	}
+
+	.cs-cintro__stats span {
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.75);
+	}
+
+	/* Chips scroll sideways and run off the right edge. */
+	.cs-cintro__jump-label {
+		display: none;
+	}
+
+	.cs-cintro__jump {
+		margin-right: calc(-1 * var(--cs-gutter));
+	}
+
+	.cs-cintro__chips {
+		flex-wrap: nowrap;
+		gap: 8px;
+		padding-right: var(--cs-gutter);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.cs-cintro__chips::-webkit-scrollbar {
+		display: none;
+	}
+
+	.cs-cintro__chip {
+		gap: 8px;
+		padding: 4px 12px 4px 4px;
+	}
+
+	.cs-cintro__avatar {
+		width: 28px;
+		height: 28px;
+	}
+
+	.cs-cintro__chip-name,
+	.cs-cintro__chip-count {
+		font-size: 12px;
+	}
+
+	/* Directory */
+	.cs-dir {
+		padding-block: 32px 48px;
+	}
+
+	.cs-dir__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	.cs-dir__card {
+		gap: 14px;
+		padding: 8px 8px 16px;
+		border-radius: 20px;
+	}
+
+	.cs-dir__media {
+		height: 170px;
+		border-radius: 14px;
+	}
+
+	.cs-dir__count {
+		top: 10px;
+		left: 10px;
+		padding: 4px 10px;
+		font-size: 12px;
+	}
+
+	.cs-dir__body {
+		gap: 12px;
+		padding-inline: 8px;
+	}
+
+	/* Number before the name, red "Shop All" on the right. */
+	.cs-dir__head {
+		gap: 8px;
+	}
+
+	.cs-dir__num {
+		order: -1;
+		font-size: 12px;
+		letter-spacing: 0;
+	}
+
+	.cs-dir__name {
+		flex: 0 1 auto;
+		font-size: 20px;
+		letter-spacing: -0.4px;
+	}
+
+	.cs-dir__shopall {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 6px;
+		margin-left: auto;
+		font-size: 14px;
+		font-weight: 700;
+		color: var(--cs-red);
+	}
+
+	.cs-dir__shopall:hover {
+		color: var(--cs-red-dark);
+	}
+
+	/* Sub-categories as small pills. */
+	.cs-dir__subs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.cs-dir__subs a {
+		padding: 7px 12px;
+		font-size: 12px;
+		background: var(--cs-bg);
+		border-top: 0;
+		border-radius: 100px;
+	}
+
+	.cs-dir__subs a .cs-icon {
+		display: none;
+	}
+
+	.cs-dir__btn {
+		display: none;
+	}
+}
+
+/* ==========================================================================
+   Collection tabs (the "Jump to" chips filter the directory)
+   ========================================================================== */
+/* No photo in the "All" chip: same height as the others (32px photo + padding). */
+.cs-cintro__chip--all {
+	justify-content: center;
+	min-height: 44px;
+	padding-left: 16px;
+}
+
+.cs-cintro__chips {
+	align-items: center;
+}
+
+.cs-cintro__chip.is-active,
+.cs-cintro__chip.is-active:hover {
+	color: var(--cs-white);
+	background: var(--cs-red);
+}
+
+.cs-cintro__chip.is-active .cs-cintro__chip-count {
+	color: rgba(255, 255, 255, 0.8);
+}
+
+/* Room for the sticky header when the page scrolls to the directory. */
+.cs-dir {
+	scroll-margin-top: 130px;
+}
+
+.cs-dir__card[hidden] {
+	display: none;
+}
+
+.cs-dir.is-filtered .cs-dir__card {
+	animation: cs-dir-in 0.3s ease;
+}
+
+@keyframes cs-dir-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cs-dir.is-filtered .cs-dir__card {
+		animation: none;
+	}
+}
+
+@media (max-width: 1024px) {
+	.cs-dir {
+		scroll-margin-top: 150px;
+	}
+}
+
+@media (max-width: 640px) {
+	.cs-cintro__chip--all {
+		min-height: 36px;
+		padding-left: 12px;
+	}
+}

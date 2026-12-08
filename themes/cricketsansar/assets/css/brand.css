@@ -1,0 +1,651 @@
+/*
+ * Brand page (product_brand archive): hero and "Everything [Brand]" grid.
+ * Loaded only on brand archives.
+ */
+
+/* ==========================================================================
+   Brand Hero
+   ========================================================================== */
+.cs-bhero {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 450px;
+	padding-block: 56px;
+	overflow: hidden;
+	color: var(--cs-white);
+	background: linear-gradient(90deg, #050d2e 0%, #0b1450 60%, #16206b 100%);
+	isolation: isolate;
+}
+
+.cs-bhero .cs-bhero__img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 45%;
+}
+
+.cs-bhero--image::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(90deg, rgba(5, 13, 46, 0.96) 0%, rgba(5, 13, 46, 0.8) 45%, rgba(5, 13, 46, 0.1) 80%);
+}
+
+.cs-bhero__inner {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 28px;
+}
+
+.cs-bhero__crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: normal;
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.cs-bhero__crumbs a:hover {
+	color: var(--cs-white);
+}
+
+.cs-bhero__crumbs [aria-current] {
+	font-weight: 600;
+	color: var(--cs-white);
+}
+
+.cs-bhero__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	margin: 0;
+	font-size: 64px;
+	font-weight: 700;
+	line-height: 67px;
+	letter-spacing: -0.03em;
+	color: var(--cs-white);
+}
+
+.cs-bhero .cs-bhero__logo {
+	max-height: none;
+	display: block;
+	width: auto;
+	max-width: 320px;
+	height: 56px;
+	object-fit: contain;
+}
+
+.cs-bhero__text {
+	max-width: 600px;
+	margin: 0;
+	font-size: 18px;
+	line-height: 28px;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.cs-bhero__stats {
+	display: flex;
+	gap: 40px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	line-height: normal;
+}
+
+.cs-bhero__stats li {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.cs-bhero__stats li + li {
+	padding-left: 40px;
+	border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cs-bhero__stats strong {
+	font-size: 32px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.cs-bhero__stats span {
+	font-size: 14px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================================================
+   Brand categories
+   ========================================================================== */
+.cs-bcats {
+	padding-block: 112px;
+	background: var(--cs-white);
+}
+
+.cs-bcats__head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: 48px;
+	line-height: normal;
+}
+
+.cs-bcats__titles {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.cs-bcats__label {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 500;
+	color: rgba(10, 6, 26, 0.6);
+}
+
+.cs-bcats__title {
+	margin: 0;
+	font-size: 56px;
+	font-weight: 700;
+	line-height: 59px;
+	letter-spacing: -0.03em;
+	color: var(--cs-ink);
+}
+
+.cs-bcats__title span {
+	color: var(--cs-red);
+}
+
+.cs-bcats__meta {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 500;
+	color: var(--cs-muted);
+	white-space: nowrap;
+}
+
+.cs-bcats__grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.cs-bcats__card {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	min-width: 0;
+	padding: 36px;
+	overflow: hidden;
+	color: var(--cs-white);
+	background: var(--cs-navy);
+	border-radius: 24px;
+	isolation: isolate;
+}
+
+.cs-bcats .cs-bcats__img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+.cs-bcats__card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, rgba(5, 5, 8, 0) 40%, rgba(5, 5, 8, 0.92) 100%);
+}
+
+.cs-bcats__body {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
+}
+
+.cs-bcats__text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	line-height: normal;
+}
+
+.cs-bcats__name {
+	font-size: 40px;
+	font-weight: 700;
+	letter-spacing: -0.04em;
+}
+
+.cs-bcats__sub {
+	font-size: 16px;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.cs-bcats__arrow {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	color: var(--cs-ink);
+	background: var(--cs-white);
+	border-radius: var(--cs-radius-pill);
+	transition: background var(--cs-ease), color var(--cs-ease);
+}
+
+.cs-bcats__card:hover .cs-bcats__img,
+.cs-bcats__card:focus-visible .cs-bcats__img {
+	transform: scale(1.04);
+}
+
+.cs-bcats__card:hover .cs-bcats__arrow,
+.cs-bcats__card:focus-visible .cs-bcats__arrow {
+	color: var(--cs-white);
+	background: var(--cs-red);
+}
+
+/* Large card on the left over two rows, two stacked on the right. */
+.cs-bcats__card--feature {
+	grid-column: span 6;
+	grid-row: span 2;
+	min-height: 640px;
+}
+
+.cs-bcats__card--side {
+	grid-column: span 6;
+	height: 308px;
+}
+
+/* Rows of four below (or one shared row with fewer than three cards). */
+.cs-bcats__card--row {
+	height: 460px;
+}
+
+.cs-bcats__card--row .cs-bcats__name {
+	font-size: 32px;
+}
+
+.cs-bcats__card--span-3 {
+	grid-column: span 3;
+}
+
+.cs-bcats__card--span-4 {
+	grid-column: span 4;
+}
+
+.cs-bcats__card--span-6 {
+	grid-column: span 6;
+}
+
+.cs-bcats__card--span-12 {
+	grid-column: span 12;
+}
+
+.cs-bcats__empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24px;
+	padding: 64px 24px;
+	text-align: center;
+	background: var(--cs-bg);
+	border-radius: 24px;
+}
+
+.cs-bcats__empty p {
+	max-width: 480px;
+	margin: 0;
+	font-size: 18px;
+	line-height: 28px;
+	color: var(--cs-muted);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1440px) {
+	.cs-bhero__title {
+		font-size: 56px;
+		line-height: 60px;
+	}
+
+	.cs-bcats {
+		padding-block: 96px;
+	}
+
+	.cs-bcats__title {
+		font-size: 48px;
+		line-height: 52px;
+	}
+
+	.cs-bcats__card {
+		padding: 32px;
+	}
+
+	.cs-bcats__card--feature {
+		min-height: 580px;
+	}
+
+	.cs-bcats__card--side {
+		height: 278px;
+	}
+
+	.cs-bcats__card--row {
+		height: 400px;
+	}
+
+	.cs-bcats__name {
+		font-size: 36px;
+	}
+
+	.cs-bcats__card--row .cs-bcats__name {
+		font-size: 28px;
+	}
+}
+
+@media (max-width: 1280px) {
+	.cs-bcats__card--row.cs-bcats__card--span-3 {
+		height: 340px;
+	}
+
+	.cs-bcats__card--span-3 {
+		padding: 24px;
+	}
+
+	.cs-bcats__card--span-3 .cs-bcats__name {
+		font-size: 24px;
+	}
+
+	.cs-bcats__card--span-3 .cs-bcats__sub {
+		font-size: 14px;
+	}
+
+	.cs-bcats__card--span-3 .cs-bcats__arrow {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+@media (max-width: 1024px) {
+	.cs-bhero {
+		min-height: 400px;
+	}
+
+	.cs-bhero__inner {
+		gap: 22px;
+	}
+
+	.cs-bhero__title {
+		font-size: 44px;
+		line-height: 48px;
+	}
+
+	.cs-bhero .cs-bhero__logo {
+		height: 44px;
+	}
+
+	.cs-bhero__text {
+		font-size: 16px;
+		line-height: 26px;
+	}
+
+	.cs-bhero__stats strong {
+		font-size: 28px;
+	}
+
+	.cs-bcats {
+		padding-block: 72px;
+	}
+
+	.cs-bcats__head {
+		margin-bottom: 32px;
+	}
+
+	.cs-bcats__title {
+		font-size: 40px;
+		line-height: 44px;
+	}
+
+	/* First card full width, the rest two per row, an odd last card full width. */
+	.cs-bcats__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.cs-bcats__card,
+	.cs-bcats__card--feature,
+	.cs-bcats__card--side,
+	.cs-bcats__card--row,
+	.cs-bcats__card--row.cs-bcats__card--span-3 {
+		grid-column: span 1;
+		grid-row: auto;
+		min-height: 0;
+		height: 300px;
+		padding: 24px;
+	}
+
+	.cs-bcats__card.cs-bcats__card--m-full {
+		grid-column: span 2;
+		height: 420px;
+	}
+
+	.cs-bcats__name,
+	.cs-bcats__card--row .cs-bcats__name,
+	.cs-bcats__card--span-3 .cs-bcats__name {
+		font-size: 28px;
+	}
+
+	.cs-bcats__card--m-full .cs-bcats__name {
+		font-size: 36px;
+	}
+
+	.cs-bcats__sub,
+	.cs-bcats__card--span-3 .cs-bcats__sub {
+		font-size: 14px;
+	}
+
+	.cs-bcats__arrow,
+	.cs-bcats__card--span-3 .cs-bcats__arrow {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+@media (max-width: 640px) {
+	/* Hero: image on top, text stacked over a vertical fade. */
+	.cs-bhero {
+		display: block;
+		min-height: 0;
+		padding-block: 40px 28px;
+	}
+
+	.cs-bhero--image {
+		padding-top: 140px;
+	}
+
+	.cs-bhero .cs-bhero__img {
+		object-position: 60% 30%;
+	}
+
+	.cs-bhero--image::after {
+		background: linear-gradient(180deg, rgba(10, 6, 26, 0.2) 0%, rgba(10, 6, 26, 0.7) 50%, rgba(10, 6, 26, 0.95) 100%);
+	}
+
+	.cs-bhero__inner {
+		gap: 14px;
+	}
+
+	.cs-bhero__crumbs {
+		gap: 8px;
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.75);
+	}
+
+	.cs-bhero__crumbs span[aria-hidden] {
+		font-weight: 400;
+	}
+
+	.cs-bhero__title {
+		gap: 10px;
+		font-size: 28px;
+		font-weight: 900;
+		line-height: normal;
+		letter-spacing: -0.02em;
+	}
+
+	.cs-bhero .cs-bhero__logo {
+		max-width: 180px;
+		height: 32px;
+	}
+
+	.cs-bhero__text {
+		font-size: 14px;
+		line-height: 22px;
+	}
+
+	.cs-bhero__stats {
+		gap: 28px;
+	}
+
+	.cs-bhero__stats li {
+		gap: 0;
+	}
+
+	.cs-bhero__stats li + li {
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.cs-bhero__stats strong {
+		font-size: 24px;
+		font-weight: 900;
+		letter-spacing: 0;
+	}
+
+	.cs-bhero__stats span {
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.75);
+	}
+
+	/* Categories */
+	.cs-bcats {
+		padding-block: 40px 48px;
+	}
+
+	.cs-bcats__head {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+		margin-bottom: 20px;
+	}
+
+	.cs-bcats__titles {
+		gap: 4px;
+	}
+
+	.cs-bcats__label,
+	.cs-bcats__meta {
+		font-size: 12px;
+		color: var(--cs-muted);
+	}
+
+	.cs-bcats__label {
+		font-weight: 600;
+	}
+
+	.cs-bcats__title {
+		font-size: 24px;
+		font-weight: 900;
+		line-height: normal;
+		letter-spacing: -0.02em;
+	}
+
+	.cs-bcats__grid {
+		gap: 12px;
+	}
+
+	.cs-bcats__card,
+	.cs-bcats__card--feature,
+	.cs-bcats__card--side,
+	.cs-bcats__card--row,
+	.cs-bcats__card--row.cs-bcats__card--span-3 {
+		height: 200px;
+		padding: 14px;
+		border-radius: 18px;
+	}
+
+	.cs-bcats__card.cs-bcats__card--m-full {
+		height: 240px;
+	}
+
+	.cs-bcats__card::after {
+		background: linear-gradient(180deg, rgba(10, 6, 26, 0) 35%, rgba(10, 6, 26, 0.88) 100%);
+	}
+
+	.cs-bcats__text {
+		gap: 2px;
+	}
+
+	.cs-bcats__name,
+	.cs-bcats__card--row .cs-bcats__name,
+	.cs-bcats__card--span-3 .cs-bcats__name {
+		font-size: 18px;
+		letter-spacing: 0;
+	}
+
+	.cs-bcats__card--m-full .cs-bcats__name {
+		font-size: 24px;
+	}
+
+	.cs-bcats__sub,
+	.cs-bcats__card--span-3 .cs-bcats__sub {
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.8);
+	}
+
+	.cs-bcats__arrow,
+	.cs-bcats__card--span-3 .cs-bcats__arrow {
+		width: 32px;
+		height: 32px;
+	}
+
+	.cs-bcats__arrow svg {
+		width: 16px;
+		height: 16px;
+	}
+
+	/* Half width cards keep the arrow in the top right corner. */
+	.cs-bcats__card:not(.cs-bcats__card--m-full) .cs-bcats__arrow {
+		position: absolute;
+		top: 14px;
+		right: 14px;
+	}
+
+	.cs-bcats__empty {
+		padding: 40px 16px;
+	}
+
+	.cs-bcats__empty p {
+		font-size: 14px;
+		line-height: 22px;
+	}
+}
