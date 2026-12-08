@@ -28,7 +28,8 @@ $cs_chat = cs_contact_whatsapp_url();
 
 		<div class="cs-cfaq__list">
 			<?php foreach ( $cs_faq['items'] as $cs_i => $cs_item ) : ?>
-				<details class="cs-cfaq__item"<?php echo 0 === $cs_i ? ' open' : ''; ?>>
+				<?php // contact.js animates opening and closing; without it the details element works as is. ?>
+				<details class="cs-cfaq__item<?php echo 0 === $cs_i ? ' is-open' : ''; ?>"<?php echo 0 === $cs_i ? ' open' : ''; ?> data-cs-faq>
 					<summary class="cs-cfaq__q">
 						<?php echo esc_html( $cs_item[0] ); ?>
 						<span class="cs-cfaq__toggle" aria-hidden="true">
@@ -36,7 +37,9 @@ $cs_chat = cs_contact_whatsapp_url();
 							<?php cs_icon( 'minus-16', 'cs-cfaq__minus' ); ?>
 						</span>
 					</summary>
-					<p class="cs-cfaq__a"><?php echo esc_html( $cs_item[1] ); ?></p>
+					<div class="cs-cfaq__body">
+						<p class="cs-cfaq__a"><?php echo esc_html( $cs_item[1] ); ?></p>
+					</div>
 				</details>
 			<?php endforeach; ?>
 		</div>

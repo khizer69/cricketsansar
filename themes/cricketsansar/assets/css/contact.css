@@ -789,6 +789,11 @@
 	border-top: 1px solid var(--cs-line);
 }
 
+/*
+ * Open and close are animated by contact.js: it toggles .is-open as the
+ * animation starts and sets [open] (closing: removes it when done). Without
+ * JavaScript, [open] alone gives the same open look.
+ */
 .cs-cfaq__q {
 	display: flex;
 	align-items: center;
@@ -801,13 +806,24 @@
 	color: var(--cs-ink);
 	list-style: none;
 	cursor: pointer;
+	transition: padding-bottom 0.45s var(--cs-ease-out, ease-out), color var(--cs-ease);
 }
 
 .cs-cfaq__q::-webkit-details-marker {
 	display: none;
 }
 
+.cs-cfaq__q:hover {
+	color: var(--cs-red);
+}
+
+.cs-cfaq__item.is-open .cs-cfaq__q,
+html:not(.cs-js) .cs-cfaq__item[open] .cs-cfaq__q {
+	padding-bottom: 12px;
+}
+
 .cs-cfaq__toggle {
+	position: relative;
 	display: flex;
 	flex-shrink: 0;
 	align-items: center;
@@ -817,30 +833,62 @@
 	color: var(--cs-ink);
 	background: var(--cs-white);
 	border-radius: 100px;
-	transition: background var(--cs-ease), color var(--cs-ease);
+	transition: background 0.3s ease, color 0.3s ease, transform 0.45s var(--cs-ease-out, ease-out);
 }
 
-.cs-cfaq__minus,
-.cs-cfaq__item[open] .cs-cfaq__plus {
-	display: none;
+/* Plus turns into minus: the two icons cross-fade while rotating. */
+.cs-cfaq__plus,
+.cs-cfaq__minus {
+	position: absolute;
+	transition: opacity 0.3s ease, transform 0.45s var(--cs-ease-out, ease-out);
 }
 
-.cs-cfaq__item[open] .cs-cfaq__minus {
-	display: block;
+.cs-cfaq__minus {
+	opacity: 0;
+	transform: rotate(-90deg);
 }
 
-.cs-cfaq__item[open] .cs-cfaq__toggle,
+.cs-cfaq__item.is-open .cs-cfaq__plus,
+html:not(.cs-js) .cs-cfaq__item[open] .cs-cfaq__plus {
+	opacity: 0;
+	transform: rotate(90deg);
+}
+
+.cs-cfaq__item.is-open .cs-cfaq__minus,
+html:not(.cs-js) .cs-cfaq__item[open] .cs-cfaq__minus {
+	opacity: 1;
+	transform: rotate(0deg);
+}
+
+.cs-cfaq__item.is-open .cs-cfaq__toggle,
+html:not(.cs-js) .cs-cfaq__item[open] .cs-cfaq__toggle,
 .cs-cfaq__q:hover .cs-cfaq__toggle {
 	color: var(--cs-white);
 	background: var(--cs-ink);
 }
 
+.cs-cfaq__q:active .cs-cfaq__toggle {
+	transform: scale(0.92);
+}
+
+.cs-cfaq__body {
+	overflow: hidden;
+}
+
 .cs-cfaq__a {
-	margin-top: -12px;
 	padding: 0 52px 24px 0;
 	font-size: 16px;
 	line-height: 26px;
 	color: var(--cs-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cs-cfaq__q,
+	.cs-cfaq__toggle,
+	.cs-cfaq__plus,
+	.cs-cfaq__minus {
+		transition: none;
+	}
 }
 
 /* ==========================================================================
@@ -1210,13 +1258,17 @@
 		font-size: 16px;
 	}
 
+	.cs-cfaq__item.is-open .cs-cfaq__q,
+	html:not(.cs-js) .cs-cfaq__item[open] .cs-cfaq__q {
+		padding-bottom: 12px;
+	}
+
 	.cs-cfaq__toggle {
 		width: 32px;
 		height: 32px;
 	}
 
 	.cs-cfaq__a {
-		margin-top: -6px;
 		padding: 0 40px 18px 0;
 		font-size: 14px;
 		line-height: 22px;
