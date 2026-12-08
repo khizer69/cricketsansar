@@ -50,82 +50,81 @@ while ( have_posts() ) :
 	<div class="cs-progress" aria-hidden="true"><span data-cs-progress></span></div>
 
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'cs-story' ); ?>>
-		<header class="cs-container cs-story__head">
-			<nav class="cs-story__crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'cricketsansar' ); ?>">
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'cricketsansar' ); ?></a>
-				<span aria-hidden="true">/</span>
-				<?php if ( cs_stories_url() ) : ?>
-					<a href="<?php echo esc_url( cs_stories_url() ); ?>"><?php esc_html_e( 'Stories', 'cricketsansar' ); ?></a>
-				<?php else : ?>
-					<span><?php esc_html_e( 'Stories', 'cricketsansar' ); ?></span>
-				<?php endif; ?>
-				<?php if ( $cs_category ) : ?>
-					<span aria-hidden="true">/</span>
-					<a href="<?php echo esc_url( get_category_link( $cs_category ) ); ?>" aria-current="page"><?php echo esc_html( $cs_category->name ); ?></a>
-				<?php endif; ?>
-			</nav>
-
-			<?php if ( $cs_category ) : ?>
-				<a class="cs-story__tag" href="<?php echo esc_url( get_category_link( $cs_category ) ); ?>"><?php echo esc_html( $cs_category->name ); ?></a>
-			<?php endif; ?>
-
-			<h1 class="cs-story__title"><?php the_title(); ?></h1>
-
-			<?php if ( $cs_subtitle ) : ?>
-				<p class="cs-story__sub"><?php echo esc_html( $cs_subtitle ); ?></p>
-			<?php endif; ?>
-
-			<div class="cs-story__byline">
-				<div class="cs-story__author">
-					<span class="cs-story__avatar" aria-hidden="true"><?php echo esc_html( $cs_initials ); ?></span>
-					<span class="cs-story__who">
-						<strong><?php echo esc_html( $cs_author ); ?></strong>
-						<span class="cs-story__role"><?php esc_html_e( 'Newsroom', 'cricketsansar' ); ?></span>
-						<span class="cs-story__meta-short"><?php echo esc_html( get_the_date( 'j M Y' ) . ' · ' . $cs_read_short ); ?></span>
-					</span>
-				</div>
-				<span class="cs-story__rule" aria-hidden="true"></span>
-				<div class="cs-story__fact">
-					<span><?php esc_html_e( 'Published', 'cricketsansar' ); ?></span>
-					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></time>
-				</div>
-				<span class="cs-story__rule" aria-hidden="true"></span>
-				<div class="cs-story__fact">
-					<span><?php esc_html_e( 'Reading time', 'cricketsansar' ); ?></span>
-					<strong><?php echo esc_html( $cs_read ); ?></strong>
-				</div>
-				<button class="cs-story__share" type="button" data-cs-share data-title="<?php echo esc_attr( wp_strip_all_tags( get_the_title() ) ); ?>" data-url="<?php echo esc_url( get_permalink() ); ?>" aria-label="<?php esc_attr_e( 'Share this story', 'cricketsansar' ); ?>">
-					<?php cs_icon( 'share-16' ); ?>
-				</button>
-			</div>
-		</header>
-
-		<?php if ( has_post_thumbnail() ) : ?>
-			<figure class="cs-container cs-story__hero">
-				<?php
-				the_post_thumbnail(
-					'full',
-					array(
-						'class'         => 'cs-story__hero-img',
-						'fetchpriority' => 'high',
-						'sizes'         => '(max-width: 1648px) 100vw, 1600px',
-					)
-				);
-				$cs_caption = wp_get_attachment_caption( get_post_thumbnail_id() );
-				if ( $cs_caption ) :
-					?>
-					<figcaption><?php echo esc_html( $cs_caption ); ?></figcaption>
-				<?php endif; ?>
-			</figure>
-		<?php endif; ?>
-
+		<?php // Two columns from the top: header, image and text on the left, "In this story" and "Shop the story" on the right. ?>
 		<div class="cs-container cs-story__body">
-			<aside class="cs-story__rail" aria-label="<?php esc_attr_e( 'Share', 'cricketsansar' ); ?>">
-				<p class="cs-share__label"><?php esc_html_e( 'Share', 'cricketsansar' ); ?></p>
-				<?php cs_story_share_buttons(); ?>
-			</aside>
-
 			<div class="cs-story__main">
+				<header class="cs-story__head">
+					<nav class="cs-story__crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'cricketsansar' ); ?>">
+						<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'cricketsansar' ); ?></a>
+						<span aria-hidden="true">/</span>
+						<?php if ( cs_stories_url() ) : ?>
+							<a href="<?php echo esc_url( cs_stories_url() ); ?>"><?php esc_html_e( 'Stories', 'cricketsansar' ); ?></a>
+						<?php else : ?>
+							<span><?php esc_html_e( 'Stories', 'cricketsansar' ); ?></span>
+						<?php endif; ?>
+						<?php if ( $cs_category ) : ?>
+							<span aria-hidden="true">/</span>
+							<a href="<?php echo esc_url( get_category_link( $cs_category ) ); ?>" aria-current="page"><?php echo esc_html( $cs_category->name ); ?></a>
+						<?php endif; ?>
+					</nav>
+
+					<?php if ( $cs_category ) : ?>
+						<a class="cs-story__tag" href="<?php echo esc_url( get_category_link( $cs_category ) ); ?>"><?php echo esc_html( $cs_category->name ); ?></a>
+					<?php endif; ?>
+
+					<h1 class="cs-story__title"><?php the_title(); ?></h1>
+
+					<?php if ( $cs_subtitle ) : ?>
+						<p class="cs-story__sub"><?php echo esc_html( $cs_subtitle ); ?></p>
+					<?php endif; ?>
+
+					<div class="cs-story__byline">
+						<div class="cs-story__author">
+							<span class="cs-story__avatar" aria-hidden="true"><?php echo esc_html( $cs_initials ); ?></span>
+							<span class="cs-story__who">
+								<strong><?php echo esc_html( $cs_author ); ?></strong>
+								<span class="cs-story__role"><?php esc_html_e( 'Newsroom', 'cricketsansar' ); ?></span>
+								<span class="cs-story__meta-short"><?php echo esc_html( get_the_date( 'j M Y' ) . ' · ' . $cs_read_short ); ?></span>
+							</span>
+						</div>
+						<span class="cs-story__rule" aria-hidden="true"></span>
+						<div class="cs-story__fact">
+							<span><?php esc_html_e( 'Published', 'cricketsansar' ); ?></span>
+							<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j M Y' ) ); ?></time>
+						</div>
+						<span class="cs-story__rule" aria-hidden="true"></span>
+						<div class="cs-story__fact">
+							<span><?php esc_html_e( 'Reading time', 'cricketsansar' ); ?></span>
+							<strong><?php echo esc_html( $cs_read ); ?></strong>
+						</div>
+						<div class="cs-story__byshare" aria-label="<?php esc_attr_e( 'Share', 'cricketsansar' ); ?>">
+							<?php cs_story_share_buttons(); ?>
+						</div>
+						<button class="cs-story__share" type="button" data-cs-share data-title="<?php echo esc_attr( wp_strip_all_tags( get_the_title() ) ); ?>" data-url="<?php echo esc_url( get_permalink() ); ?>" aria-label="<?php esc_attr_e( 'Share this story', 'cricketsansar' ); ?>">
+							<?php cs_icon( 'share-16' ); ?>
+						</button>
+					</div>
+				</header>
+
+				<?php if ( has_post_thumbnail() ) : ?>
+					<figure class="cs-story__hero">
+						<?php
+						the_post_thumbnail(
+							'full',
+							array(
+								'class'         => 'cs-story__hero-img',
+								'fetchpriority' => 'high',
+								'sizes'         => '(max-width: 1024px) 100vw, 900px',
+							)
+						);
+						$cs_caption = wp_get_attachment_caption( get_post_thumbnail_id() );
+						if ( $cs_caption ) :
+							?>
+							<figcaption><?php echo esc_html( $cs_caption ); ?></figcaption>
+						<?php endif; ?>
+					</figure>
+				<?php endif; ?>
+
 				<div class="cs-article" data-cs-article>
 					<?php echo $cs_content['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered post content. ?>
 					<?php
