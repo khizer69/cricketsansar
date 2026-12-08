@@ -54,7 +54,11 @@ while ( have_posts() ) :
 			<nav class="cs-story__crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'cricketsansar' ); ?>">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'cricketsansar' ); ?></a>
 				<span aria-hidden="true">/</span>
-				<a href="<?php echo esc_url( cs_stories_url() ); ?>"><?php esc_html_e( 'Stories', 'cricketsansar' ); ?></a>
+				<?php if ( cs_stories_url() ) : ?>
+					<a href="<?php echo esc_url( cs_stories_url() ); ?>"><?php esc_html_e( 'Stories', 'cricketsansar' ); ?></a>
+				<?php else : ?>
+					<span><?php esc_html_e( 'Stories', 'cricketsansar' ); ?></span>
+				<?php endif; ?>
 				<?php if ( $cs_category ) : ?>
 					<span aria-hidden="true">/</span>
 					<a href="<?php echo esc_url( get_category_link( $cs_category ) ); ?>" aria-current="page"><?php echo esc_html( $cs_category->name ); ?></a>
@@ -245,10 +249,12 @@ while ( have_posts() ) :
 						<p class="cs-eyebrow cs-related__eyebrow"><?php esc_html_e( 'Keep reading', 'cricketsansar' ); ?></p>
 						<h2 class="cs-related__title"><?php esc_html_e( 'More from the', 'cricketsansar' ); ?> <span class="cs-hl"><?php esc_html_e( 'newsroom', 'cricketsansar' ); ?></span></h2>
 					</div>
-					<a class="cs-btn cs-story-btn cs-related__all" href="<?php echo esc_url( cs_stories_url() ); ?>">
-						<?php esc_html_e( 'View All Stories', 'cricketsansar' ); ?>
-						<?php cs_icon( 'arrow-right-18' ); ?>
-					</a>
+					<?php if ( cs_stories_url() ) : ?>
+						<a class="cs-btn cs-story-btn cs-related__all" href="<?php echo esc_url( cs_stories_url() ); ?>">
+							<?php esc_html_e( 'View All Stories', 'cricketsansar' ); ?>
+							<?php cs_icon( 'arrow-right-18' ); ?>
+						</a>
+					<?php endif; ?>
 				</div>
 
 				<ul class="cs-related__list">
@@ -260,6 +266,9 @@ while ( have_posts() ) :
 									<?php
 									if ( has_post_thumbnail( $cs_post ) ) {
 										echo get_the_post_thumbnail( $cs_post, 'large', array( 'alt' => '' ) );
+									} else {
+										// Same stand-in photo as the home page newsroom.
+										printf( '<img src="%s" alt="" loading="lazy" decoding="async">', esc_url( cs_img( 'story-1.jpg' ) ) );
 									}
 									?>
 									<?php if ( $cs_post_cat ) : ?>
@@ -279,10 +288,12 @@ while ( have_posts() ) :
 					<?php endforeach; ?>
 				</ul>
 
-				<a class="cs-btn cs-story-btn cs-related__all cs-related__all--mobile" href="<?php echo esc_url( cs_stories_url() ); ?>">
-					<?php esc_html_e( 'View All Stories', 'cricketsansar' ); ?>
-					<?php cs_icon( 'arrow-right-18' ); ?>
-				</a>
+				<?php if ( cs_stories_url() ) : ?>
+					<a class="cs-btn cs-story-btn cs-related__all cs-related__all--mobile" href="<?php echo esc_url( cs_stories_url() ); ?>">
+						<?php esc_html_e( 'View All Stories', 'cricketsansar' ); ?>
+						<?php cs_icon( 'arrow-right-18' ); ?>
+					</a>
+				<?php endif; ?>
 			</div>
 		</section>
 		<?php

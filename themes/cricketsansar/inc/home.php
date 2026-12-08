@@ -656,10 +656,21 @@ function cs_home_featured_product_ids( $limit = 10 ) {
 }
 
 /**
- * Stories for the newsroom section: the four latest posts with a featured
- * image, or the stories from the design until there are four such posts.
+ * URL of the posts page (Settings > Reading), or '' when none is set.
  *
- * @return array{items: array, more: string}
+ * @return string
+ */
+function cs_posts_page_url() {
+	$blog = (int) get_option( 'page_for_posts' );
+	return $blog && 'publish' === get_post_status( $blog ) ? get_permalink( $blog ) : '';
+}
+
+/**
+ * Stories for the newsroom section: the four latest published posts. A post
+ * without a featured image uses one of the bundled design photos. The
+ * stories from the design are shown only while there are no posts at all.
+ *
+ * @return array{items: array, more: string} "more" is '' when there is no posts page.
  */
 function cs_home_stories() {
 	$query = new WP_Query(
@@ -669,31 +680,26 @@ function cs_home_stories() {
 			'posts_per_page'      => 4,
 			'ignore_sticky_posts' => true,
 			'no_found_rows'       => true,
-			'meta_query'          => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Four posts, front page only.
-				array(
-					'key'     => '_thumbnail_id',
-					'compare' => 'EXISTS',
-				),
-			),
 		)
 	);
 
-	if ( 4 === count( $query->posts ) ) {
-		$items = array();
-		foreach ( $query->posts as $post ) {
+	if ( $query->posts ) {
+		$photos = array( 'story-lead.jpg', 'story-1.jpg', 'story-2.jpg', 'story-3.jpg' );
+		$items  = array();
+		foreach ( $query->posts as $i => $post ) {
 			$categories = get_the_category( $post->ID );
+			$image_id   = (int) get_post_thumbnail_id( $post );
 			$items[]    = array(
 				'title'    => get_the_title( $post ),
 				'url'      => get_permalink( $post ),
 				'category' => $categories ? $categories[0]->name : '',
 				'excerpt'  => wp_trim_words( get_the_excerpt( $post ), 18 ),
-				'image_id' => (int) get_post_thumbnail_id( $post ),
-				'image'    => '',
+				'image_id' => $image_id,
+				'image'    => $image_id ? '' : $photos[ $i ],
 			);
 		}
 
-		$blog = (int) get_option( 'page_for_posts' );
-		$more = $blog ? get_permalink( $blog ) : home_url( '/' );
+		$more = cs_posts_page_url();
 	} else {
 		$site  = 'https://cricketsansar.com/';
 		$items = array(

@@ -2349,6 +2349,11 @@
 	gap: 24px;
 }
 
+/* Only one post so far: the lead story takes the full width. */
+.cs-stories__grid.cs-stories__grid--single {
+	grid-template-columns: minmax(0, 1fr);
+}
+
 /* Lead story */
 .cs-stories__lead {
 	position: relative;
@@ -2444,7 +2449,8 @@
 /* Story list */
 .cs-stories__list {
 	display: grid;
-	grid-template-rows: repeat(3, minmax(0, 1fr));
+	/* One row per story beside the lead (up to three). */
+	grid-template-rows: repeat(var(--cs-story-rows, 3), minmax(0, 1fr));
 	gap: 16px;
 }
 

@@ -62,12 +62,13 @@ function cs_story_initials( $name ) {
 }
 
 /**
- * URL of all stories: the posts page, or cricketsansar.com.
+ * URL of all stories: the posts page (Settings > Reading), or '' when none is
+ * set, so the story page does not send readers to another site.
  *
  * @return string
  */
 function cs_stories_url() {
-	return function_exists( 'cs_about_stories_url' ) ? cs_about_stories_url() : home_url( '/' );
+	return function_exists( 'cs_posts_page_url' ) ? cs_posts_page_url() : '';
 }
 
 /**

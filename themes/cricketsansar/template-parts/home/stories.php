@@ -29,10 +29,12 @@ $cs_target = 0 === strpos( $cs_lead['url'], home_url() ) ? '' : ' target="_blank
 					<span class="cs-hl"><?php esc_html_e( 'newsroom', 'cricketsansar' ); ?></span>
 				</h2>
 			</div>
-			<a class="cs-link-underline cs-home-head__link cs-stories__more" href="<?php echo esc_url( $cs_stories['more'] ); ?>"<?php echo $cs_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed attribute string. ?>><?php esc_html_e( 'View All Stories', 'cricketsansar' ); ?></a>
+			<?php if ( $cs_stories['more'] ) : ?>
+				<a class="cs-link-underline cs-home-head__link cs-stories__more" href="<?php echo esc_url( $cs_stories['more'] ); ?>"<?php echo $cs_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed attribute string. ?>><?php esc_html_e( 'View All Stories', 'cricketsansar' ); ?></a>
+			<?php endif; ?>
 		</div>
 
-		<div class="cs-stories__grid">
+		<div class="cs-stories__grid<?php echo $cs_items ? '' : ' cs-stories__grid--single'; ?>">
 			<a class="cs-stories__lead" href="<?php echo esc_url( $cs_lead['url'] ); ?>"<?php echo $cs_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed attribute string. ?>>
 				<?php cs_home_story_image( $cs_lead, 'large' ); ?>
 				<span class="cs-stories__copy">
@@ -49,7 +51,8 @@ $cs_target = 0 === strpos( $cs_lead['url'], home_url() ) ? '' : ' target="_blank
 				</span>
 			</a>
 
-			<ul class="cs-stories__list">
+			<?php if ( $cs_items ) : ?>
+			<ul class="cs-stories__list" style="--cs-story-rows: <?php echo esc_attr( count( $cs_items ) ); ?>">
 				<?php foreach ( $cs_items as $cs_story ) : ?>
 					<li>
 						<a class="cs-stories__item" href="<?php echo esc_url( $cs_story['url'] ); ?>"<?php echo $cs_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed attribute string. ?>>
@@ -65,11 +68,14 @@ $cs_target = 0 === strpos( $cs_lead['url'], home_url() ) ? '' : ' target="_blank
 					</li>
 				<?php endforeach; ?>
 			</ul>
+			<?php endif; ?>
 		</div>
 
-		<a class="cs-stories__btn" href="<?php echo esc_url( $cs_stories['more'] ); ?>"<?php echo $cs_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed attribute string. ?>>
-			<?php esc_html_e( 'View All Stories', 'cricketsansar' ); ?>
-			<?php cs_icon( 'arrow-right-18' ); ?>
-		</a>
+		<?php if ( $cs_stories['more'] ) : ?>
+			<a class="cs-stories__btn" href="<?php echo esc_url( $cs_stories['more'] ); ?>"<?php echo $cs_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed attribute string. ?>>
+				<?php esc_html_e( 'View All Stories', 'cricketsansar' ); ?>
+				<?php cs_icon( 'arrow-right-18' ); ?>
+			</a>
+		<?php endif; ?>
 	</div>
 </section>
