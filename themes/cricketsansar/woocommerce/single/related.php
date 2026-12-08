@@ -51,10 +51,12 @@ if ( ! $cs_query->have_posts() ) {
 			</div>
 			<div class="cs-new__arrows">
 				<button class="cs-new__arrow cs-new__arrow--prev" type="button" data-cs-carousel-prev aria-label="<?php esc_attr_e( 'Previous products', 'cricketsansar' ); ?>">
-					<?php cs_icon( 'chevron-left-22' ); ?>
+					<?php cs_icon( 'chevron-left-22', 'cs-desktop-only' ); ?>
+					<?php cs_icon( 'arrow-left-16', 'cs-mobile-only' ); ?>
 				</button>
-				<button class="cs-new__arrow cs-new__arrow--next" type="button" data-cs-carousel-next aria-label="<?php esc_attr_e( 'Next products', 'cricketsansar' ); ?>">
-					<?php cs_icon( 'chevron-right-22' ); ?>
+				<button class="cs-new__arrow cs-new__arrow--next is-active" type="button" data-cs-carousel-next aria-label="<?php esc_attr_e( 'Next products', 'cricketsansar' ); ?>">
+					<?php cs_icon( 'chevron-right-22', 'cs-desktop-only' ); ?>
+					<?php cs_icon( 'arrow-right-16', 'cs-mobile-only' ); ?>
 				</button>
 			</div>
 		</div>

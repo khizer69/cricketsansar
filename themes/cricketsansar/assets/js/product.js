@@ -1,5 +1,5 @@
 /**
- * Product page: gallery, video, wishlist and share, size (variation)
+ * Product page: gallery, video, share, size (variation)
  * switching, match-ready add-ons, quantity, live Add to cart total,
  * "Finish the setup" accessories and the review form toggle.
  *
@@ -135,34 +135,7 @@
 		}
 	});
 
-	/* Wishlist (kept in this browser) and share. */
-	var wish = document.querySelector('[data-cs-wish]');
-	if (wish) {
-		var key = 'cs_wishlist';
-		var read = function () {
-			try {
-				return JSON.parse(window.localStorage.getItem(key) || '[]');
-			} catch (e) {
-				return [];
-			}
-		};
-		var id = wish.getAttribute('data-cs-wish');
-		wish.setAttribute('aria-pressed', read().indexOf(id) > -1 ? 'true' : 'false');
-		wish.addEventListener('click', function () {
-			var list = read();
-			var at = list.indexOf(id);
-			if (at > -1) {
-				list.splice(at, 1);
-			} else {
-				list.push(id);
-			}
-			try {
-				window.localStorage.setItem(key, JSON.stringify(list));
-			} catch (e) {}
-			wish.setAttribute('aria-pressed', at > -1 ? 'false' : 'true');
-		});
-	}
-
+	/* Share. */
 	var share = document.querySelector('[data-cs-share]');
 	if (share) {
 		share.addEventListener('click', function () {

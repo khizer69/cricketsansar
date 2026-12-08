@@ -54,10 +54,6 @@ $cs_greeting = is_user_logged_in() && $cs_user->display_name
 				<span class="cs-account__hello"><?php echo esc_html( $cs_greeting ); ?></span>
 				<span class="cs-account__label"><?php esc_html_e( 'My account', 'cricketsansar' ); ?></span>
 			</a>
-			<a class="cs-icon-link" href="<?php echo esc_url( cs_wishlist_url() ); ?>">
-				<?php cs_icon( 'wishlist' ); ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Wishlist', 'cricketsansar' ); ?></span>
-			</a>
 			<?php cs_cart_link( 'bag' ); ?>
 			<span class="cs-currency">
 				<?php cs_icon( 'flag' ); ?>
@@ -70,10 +66,6 @@ $cs_greeting = is_user_logged_in() && $cs_user->display_name
 				<?php cs_icon( 'search-22' ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( 'Search', 'cricketsansar' ); ?></span>
 			</button>
-			<a class="cs-icon-link" href="<?php echo esc_url( cs_wishlist_url() ); ?>">
-				<?php cs_icon( 'heart-22' ); ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Wishlist', 'cricketsansar' ); ?></span>
-			</a>
 			<a class="cs-icon-link" href="<?php echo esc_url( cs_account_url() ); ?>">
 				<?php cs_icon( 'user-22' ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( 'My account', 'cricketsansar' ); ?></span>
@@ -152,7 +144,6 @@ $cs_greeting = is_user_logged_in() && $cs_user->display_name
 					<?php
 					$cs_quick = array(
 						array( 'user-20', __( 'Account', 'cricketsansar' ), cs_account_url() ),
-						array( 'heart-20', __( 'Wishlist', 'cricketsansar' ), cs_wishlist_url() ),
 						array( 'truck-20', __( 'Track order', 'cricketsansar' ), cs_page_url( 'track-order', cs_account_url() ) ),
 						array( 'help-20', __( 'Help', 'cricketsansar' ), cs_page_url( 'contact' ) ),
 					);

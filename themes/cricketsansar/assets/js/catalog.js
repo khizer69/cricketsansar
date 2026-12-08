@@ -612,6 +612,7 @@
 			drawer = document.querySelector('[data-cs-filters]');
 			price = null;
 			bindForm();
+			watchSidebar();
 
 			// Bring the chips into view if the hero above changed height.
 			var chips = document.querySelector('.cs-subcats');
@@ -743,10 +744,52 @@
 		}
 	});
 
+	/* ------------------------------------------------------------------
+	 * Sidebar (1280px and up): one page scroll. The sidebar sticks below
+	 * the header; when it is taller than the screen it scrolls with the
+	 * page until its bottom shows, then holds there.
+	 * ------------------------------------------------------------------ */
+
+	var sideObserver = window.ResizeObserver ? new ResizeObserver(function () {
+		fitSidebar();
+	}) : null;
+
+	function fitSidebar() {
+		if (!drawer) {
+			return;
+		}
+		if (drawerQuery.matches) {
+			drawer.style.removeProperty('--cs-filters-top');
+			return;
+		}
+		var header = document.querySelector('.cs-header');
+		var gap = 24;
+		var below = gap;
+		if (header && 'sticky' === window.getComputedStyle(header).position) {
+			below = (parseFloat(window.getComputedStyle(header).top) || 0) + header.offsetHeight + gap;
+		}
+		var top = Math.min(below, window.innerHeight - drawer.offsetHeight - gap);
+		drawer.style.setProperty('--cs-filters-top', Math.round(top) + 'px');
+	}
+
+	function watchSidebar() {
+		if (sideObserver) {
+			sideObserver.disconnect();
+			if (drawer) {
+				sideObserver.observe(drawer);
+			}
+		}
+		fitSidebar();
+	}
+
+	watchSidebar();
+	window.addEventListener('resize', fitSidebar);
+
 	var onQuery = function () {
 		if (!drawerQuery.matches) {
 			closeDrawer();
 		}
+		fitSidebar();
 	};
 	if (drawerQuery.addEventListener) {
 		drawerQuery.addEventListener('change', onQuery);

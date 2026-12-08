@@ -262,14 +262,6 @@
 	color: var(--cs-red);
 }
 
-.cs-pdp-action[aria-pressed="true"] {
-	color: var(--cs-red);
-}
-
-.cs-pdp-action[aria-pressed="true"] svg path {
-	fill: currentColor;
-}
-
 .cs-pdp-action.is-copied {
 	color: #1e9e5a;
 	transform: scale(1.08);
@@ -1758,9 +1750,15 @@
 		gap: 10px;
 	}
 
+	/* 98px wide like Figma: 28px tap targets keep the icons at the design's
+	   14px inset, with the count in a 24px slot between them. */
 	.cs-pdp-qty {
-		gap: 8px;
+		gap: 0;
 		padding-inline: 8px;
+	}
+
+	.cs-pdp-qty input {
+		width: 24px;
 	}
 
 	.cs-pdp-qty svg {
@@ -1771,10 +1769,13 @@
 	.cs-pdp-add,
 	.cs-pdp-buy {
 		padding: 14px 22px;
+		line-height: 19px;
 	}
 
+	/* The रु glyph makes this line 21px tall in the design (49px button). */
 	.cs-pdp-add {
 		padding-inline: 16px;
+		line-height: 21px;
 	}
 
 	.cs-pdp-btn-arrow {
@@ -1976,7 +1977,8 @@
 		font-size: 24px;
 		font-weight: 900;
 		line-height: 30px;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.24px;
+		text-transform: uppercase;
 	}
 
 	.cs-pdp-sec-head__hl {
@@ -2054,7 +2056,9 @@
 }
 
 /* Narrow phones: the running total needs the room the arrow takes. */
-@media (max-width: 420px) {
+/* Figma keeps the arrow at 390px; drop it only on the narrowest phones,
+   where it would push the price onto two lines. */
+@media (max-width: 359.98px) {
 	.cs-pdp-add .cs-pdp-btn-arrow {
 		display: none;
 	}

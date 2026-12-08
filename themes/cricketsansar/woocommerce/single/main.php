@@ -209,7 +209,6 @@ $cs_data = array(
 			<?php endif; ?>
 
 			<div class="cs-pdp-actions">
-				<button class="cs-pdp-action" type="button" data-cs-wish="<?php echo esc_attr( $cs_id ); ?>" aria-pressed="false" aria-label="<?php esc_attr_e( 'Save to wishlist', 'cricketsansar' ); ?>"><?php cs_icon( 'pdp-heart' ); ?></button>
 				<button class="cs-pdp-action" type="button" data-cs-share aria-label="<?php esc_attr_e( 'Share this product', 'cricketsansar' ); ?>"><?php cs_icon( 'pdp-share' ); ?></button>
 			</div>
 

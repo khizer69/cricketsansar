@@ -199,13 +199,12 @@
 /* ==========================================================================
    Filters: sidebar (1280px and up)
    ========================================================================== */
+/* No inner scroll: the page is the only scroller. catalog.js sets the top
+   so a tall sidebar scrolls with the page and then holds at its bottom. */
 .cs-filters {
 	position: sticky;
-	top: 24px;
-	max-height: calc(100vh - 48px);
-	overflow-y: auto;
-	overscroll-behavior: contain;
-	scrollbar-width: thin;
+	top: var(--cs-filters-top, 24px);
+	align-self: start;
 }
 
 .cs-filters__overlay,
@@ -2372,20 +2371,13 @@ html:not(.cs-js) .cs-sort:focus-within .cs-sort__list {
 	}
 }
 
-/* Desktop sidebar: no scrollbars. It still scrolls (wheel, trackpad, keys)
-   when it is taller than the screen. The 12px inner side padding (pulled
-   back with a negative margin) leaves room for the option rows' hover
-   background, which reaches 12px past each side, so nothing scrolls sideways. */
+/* Desktop sidebar: the 12px inner side padding (pulled back with a negative
+   margin) leaves room for the option rows' hover background, which reaches
+   12px past each side. */
 @media (min-width: 1280px) {
 	.cs-filters {
 		margin-inline: -12px;
 		padding-inline: 12px;
-		overflow-x: hidden;
-		scrollbar-width: none;
-	}
-
-	.cs-filters::-webkit-scrollbar {
-		display: none;
 	}
 }
 

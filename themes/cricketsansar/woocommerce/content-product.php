@@ -38,11 +38,6 @@ $cs_ajax     = $product->is_purchasable() && $cs_in_stock && $product->supports(
 				?>
 			</span>
 		<?php endif; ?>
-
-		<button class="cs-card__wish" type="button" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product name. */ __( 'Add %s to wishlist', 'cricketsansar' ), $product->get_name() ) ); ?>">
-			<?php cs_icon( 'heart-16', 'cs-desktop-only' ); ?>
-			<?php cs_icon( 'heart-16-m', 'cs-mobile-only' ); ?>
-		</button>
 	</div>
 
 	<div class="cs-card__body">

@@ -48,7 +48,7 @@ $cs_rating = (float) $cs_product->get_average_rating();
 				</p>
 			</div>
 			<button class="cs-pdp-reviews__btn" type="button" aria-expanded="false" aria-controls="cs-pdp-reviews-panel" data-cs-reviews-toggle>
-				<?php esc_html_e( 'Write a review', 'cricketsansar' ); ?>
+				<?php esc_html_e( 'Write A Review', 'cricketsansar' ); ?>
 				<?php cs_icon( 'arrow-right-18', 'cs-pdp-btn-arrow' ); ?>
 			</button>
 		</div>

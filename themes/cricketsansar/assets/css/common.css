@@ -444,25 +444,6 @@
 	display: none;
 }
 
-.cs-card__wish {
-	position: absolute;
-	top: 12px;
-	right: 10.2px;
-	z-index: 2;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 36px;
-	height: 36px;
-	color: var(--cs-ink);
-	background: var(--cs-white);
-	border-radius: var(--cs-radius-pill);
-}
-
-.cs-card__wish:hover {
-	color: var(--cs-red);
-}
-
 .cs-card__body {
 	display: flex;
 	flex-direction: column;
@@ -612,13 +593,6 @@
 		color: var(--cs-white);
 		background: var(--cs-red);
 		border-radius: 100px;
-	}
-
-	.cs-card__wish {
-		top: 8px;
-		right: 8px;
-		width: 30px;
-		height: 30px;
 	}
 
 	.cs-card__body {
