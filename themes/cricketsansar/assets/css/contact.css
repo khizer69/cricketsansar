@@ -1,0 +1,1270 @@
+/**
+ * Cricket Sansar: Contact page.
+ * Desktop values follow the 1920 Figma frame. There is no mobile frame, so the
+ * smaller sizes follow the About page's mobile patterns.
+ * The form is Contact Form 7 (its own stylesheet is turned off in inc/contact.php).
+ */
+
+/* ==========================================================================
+   Shared: eyebrow and heading
+   ========================================================================== */
+.cs-contact-eyebrow {
+	margin: 0;
+	font-size: 14px;
+	line-height: normal;
+	letter-spacing: 1.96px;
+}
+
+.cs-contact-eyebrow::before {
+	width: 28px;
+	height: 3px;
+	background: var(--cs-red);
+}
+
+.cs-contact-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	font-size: 48px;
+	font-weight: 900;
+	line-height: 52px;
+	letter-spacing: -0.48px;
+	text-transform: uppercase;
+	color: var(--cs-ink);
+}
+
+.cs-contact-title .cs-hl {
+	padding: 0 10px;
+}
+
+/* ==========================================================================
+   Hero and channels
+   ========================================================================== */
+.cs-chero {
+	padding-block: 64px 80px;
+	background: var(--cs-bg);
+}
+
+.cs-chero__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+}
+
+.cs-chero__crumbs {
+	display: flex;
+	gap: 10px;
+	font-size: 14px;
+	line-height: normal;
+	color: var(--cs-muted);
+}
+
+.cs-chero__crumbs a {
+	font-weight: 500;
+}
+
+.cs-chero__crumbs a:hover {
+	color: var(--cs-ink);
+}
+
+.cs-chero__crumbs [aria-current] {
+	font-weight: 600;
+	color: var(--cs-ink);
+}
+
+.cs-chero__top {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 48px;
+}
+
+.cs-chero__titles {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+
+.cs-chero__title {
+	font-size: 64px;
+	line-height: 70px;
+	letter-spacing: -0.64px;
+}
+
+.cs-chero__side {
+	display: flex;
+	flex: 0 0 520px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.cs-chero__text {
+	font-size: 18px;
+	line-height: 28px;
+	color: var(--cs-muted);
+}
+
+.cs-chero__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 14px 6px 12px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: normal;
+	color: #1f994d;
+	background: #e8faed;
+	border-radius: 100px;
+}
+
+.cs-chero__dot {
+	flex-shrink: 0;
+	width: 8px;
+	height: 8px;
+	background: #1f994d;
+	border-radius: 50%;
+}
+
+.cs-channels {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.cs-channel {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 28px;
+	background: var(--cs-white);
+	border-radius: 24px;
+}
+
+.cs-channel__icon {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	color: var(--cs-red);
+	background: var(--cs-red-tint);
+	border-radius: 16px;
+}
+
+.cs-channel__text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	max-width: 100%;
+	font-size: 14px;
+	line-height: normal;
+	color: var(--cs-muted);
+}
+
+.cs-channel__label {
+	font-weight: 600;
+}
+
+.cs-channel__value {
+	overflow-wrap: anywhere;
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: -0.22px;
+	color: var(--cs-ink);
+}
+
+.cs-channel__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding-top: 8px;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: normal;
+	color: var(--cs-red);
+}
+
+.cs-channel__link:hover {
+	color: var(--cs-red-dark);
+}
+
+.cs-channel__link svg {
+	transition: transform var(--cs-ease);
+}
+
+.cs-channel__link:hover svg {
+	transform: translateX(3px);
+}
+
+/* WhatsApp: the dark card. */
+.cs-channel--accent {
+	background: var(--cs-ink);
+}
+
+.cs-channel--accent .cs-channel__icon {
+	color: var(--cs-white);
+	background: #25d366;
+}
+
+.cs-channel--accent .cs-channel__text {
+	color: #bfbdd1;
+}
+
+.cs-channel--accent .cs-channel__value {
+	color: var(--cs-white);
+}
+
+.cs-channel--accent .cs-channel__link,
+.cs-channel--accent .cs-channel__link:hover {
+	color: #25d366;
+}
+
+/* ==========================================================================
+   Form and sidebar
+   ========================================================================== */
+.cs-cmain {
+	padding-block: 96px;
+}
+
+.cs-cmain__inner {
+	display: flex;
+	align-items: flex-start;
+	gap: 64px;
+}
+
+.cs-cform {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 24px;
+	min-width: 0;
+	padding: 48px;
+	border: 1px solid var(--cs-line);
+	border-radius: 28px;
+	scroll-margin-top: 24px;
+}
+
+.cs-cform__head {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	line-height: normal;
+}
+
+.cs-cform__title {
+	font-size: 32px;
+	font-weight: 900;
+	letter-spacing: -0.64px;
+	color: var(--cs-ink);
+}
+
+.cs-cform__intro {
+	font-size: 16px;
+	color: var(--cs-muted);
+}
+
+/* Contact Form 7 output */
+.cs-cform__form {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.cs-cform .screen-reader-response {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	border: 0;
+	word-wrap: normal;
+}
+
+.cs-cform .hidden-fields-container {
+	display: none;
+}
+
+.cs-cform__row {
+	display: flex;
+	gap: 16px;
+}
+
+.cs-cform__field {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.cs-cform__label {
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: normal;
+	color: var(--cs-ink);
+}
+
+.cs-cform__req {
+	color: var(--cs-red);
+}
+
+.cs-cform .wpcf7-form-control-wrap {
+	display: block;
+}
+
+.cs-cform input[type="text"],
+.cs-cform input[type="tel"],
+.cs-cform input[type="email"],
+.cs-cform textarea {
+	display: block;
+	width: 100%;
+	padding: 16px 18px;
+	font-size: 16px;
+	line-height: normal;
+	color: var(--cs-ink);
+	background: var(--cs-bg);
+	border: 1.5px solid transparent;
+	border-radius: 14px;
+	transition: border-color var(--cs-ease), background var(--cs-ease);
+}
+
+.cs-cform input::placeholder,
+.cs-cform textarea::placeholder {
+	color: var(--cs-muted);
+	opacity: 1;
+}
+
+.cs-cform input[type="text"]:focus,
+.cs-cform input[type="tel"]:focus,
+.cs-cform input[type="email"]:focus,
+.cs-cform textarea:focus {
+	background: var(--cs-white);
+	border-color: var(--cs-ink);
+	outline: none;
+}
+
+.cs-cform textarea {
+	height: 160px;
+	min-height: 120px;
+	resize: vertical;
+}
+
+.cs-cform .wpcf7-form-control.wpcf7-not-valid {
+	border-color: var(--cs-red);
+}
+
+.cs-cform .wpcf7-not-valid-tip {
+	display: block;
+	margin-top: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: normal;
+	color: var(--cs-red);
+}
+
+/* Topic pills (radio buttons) */
+.cs-cform__topic {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.cs-cform__topic legend {
+	float: left;
+	width: 100%;
+	margin-bottom: 10px;
+}
+
+.cs-cform .wpcf7-radio {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.cs-cform .wpcf7-list-item {
+	margin: 0;
+}
+
+.cs-cform .wpcf7-list-item label {
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+
+.cs-cform .wpcf7-list-item input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.cs-cform .wpcf7-list-item-label {
+	display: block;
+	padding: 9px 17px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: normal;
+	color: var(--cs-ink);
+	background: var(--cs-white);
+	border: 1px solid var(--cs-line);
+	border-radius: 100px;
+	transition: background var(--cs-ease), color var(--cs-ease), border-color var(--cs-ease);
+}
+
+.cs-cform .wpcf7-list-item label:hover .wpcf7-list-item-label {
+	border-color: var(--cs-ink);
+}
+
+.cs-cform .wpcf7-list-item input:checked + .wpcf7-list-item-label {
+	color: var(--cs-white);
+	background: var(--cs-ink);
+	border-color: var(--cs-ink);
+}
+
+.cs-cform .wpcf7-list-item input:focus-visible + .wpcf7-list-item-label {
+	outline: 2px solid var(--cs-red);
+	outline-offset: 2px;
+}
+
+/* Attach a photo */
+.cs-cform__attach {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 18px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: normal;
+	color: var(--cs-muted);
+	border: 1.5px dashed rgba(107, 102, 133, 0.5);
+	border-radius: 14px;
+	cursor: pointer;
+	transition: border-color var(--cs-ease), color var(--cs-ease);
+}
+
+.cs-cform__attach:hover,
+.cs-cform__attach:focus-within,
+.cs-cform__attach.has-file {
+	color: var(--cs-ink);
+	border-color: var(--cs-ink);
+}
+
+.cs-cform__attach-icon {
+	flex-shrink: 0;
+}
+
+.cs-cform__attach-text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cs-cform__attach .wpcf7-form-control-wrap {
+	position: static;
+}
+
+.cs-cform__attach input[type="file"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+}
+
+.cs-cform__attach .wpcf7-not-valid-tip {
+	position: absolute;
+	top: 100%;
+	left: 0;
+}
+
+/* Submit row */
+.cs-cform__submit {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.cs-cform__note {
+	font-size: 14px;
+	line-height: normal;
+	color: var(--cs-muted);
+}
+
+.cs-cform__note a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.cs-cform__note a:hover {
+	color: var(--cs-ink);
+}
+
+.cs-cform__btn {
+	flex-shrink: 0;
+	gap: 10px;
+	padding: 16px 28px;
+	font-size: 16px;
+	line-height: normal;
+	cursor: pointer;
+}
+
+.cs-cform__form.submitting .cs-cform__btn {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+/* Response message */
+.cs-cform .wpcf7-response-output {
+	margin: 0;
+	padding: 12px 16px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	border: 1px solid var(--cs-line);
+	border-radius: 14px;
+}
+
+.cs-cform__form.init .wpcf7-response-output,
+.cs-cform__form.resetting .wpcf7-response-output,
+.cs-cform__form.submitting .wpcf7-response-output {
+	display: none;
+}
+
+.cs-cform__form.sent .wpcf7-response-output {
+	color: #1f994d;
+	background: #e8faed;
+	border-color: #e8faed;
+}
+
+.cs-cform__form.invalid .wpcf7-response-output,
+.cs-cform__form.unaccepted .wpcf7-response-output,
+.cs-cform__form.payment-required .wpcf7-response-output,
+.cs-cform__form.failed .wpcf7-response-output,
+.cs-cform__form.aborted .wpcf7-response-output,
+.cs-cform__form.spam .wpcf7-response-output {
+	color: var(--cs-red);
+	background: var(--cs-red-tint);
+	border-color: var(--cs-red-tint);
+}
+
+.cs-cform__missing {
+	padding: 16px;
+	font-size: 14px;
+	color: var(--cs-muted);
+	background: var(--cs-bg);
+	border-radius: 14px;
+}
+
+/* Sidebar */
+.cs-cside {
+	display: flex;
+	flex: 0 0 520px;
+	flex-direction: column;
+	gap: 24px;
+	min-width: 0;
+}
+
+.cs-chelp {
+	padding: 32px 32px 16px;
+	line-height: normal;
+	background: var(--cs-bg);
+	border-radius: 24px;
+}
+
+.cs-chelp__title {
+	font-size: 22px;
+	font-weight: 900;
+	color: var(--cs-ink);
+}
+
+.cs-chelp__text {
+	margin-bottom: 12px;
+	font-size: 14px;
+	color: var(--cs-muted);
+}
+
+.cs-chelp__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-block: 16px;
+	color: var(--cs-ink);
+	border-top: 1px solid var(--cs-line);
+}
+
+.cs-chelp__item svg {
+	flex-shrink: 0;
+	transition: transform var(--cs-ease);
+}
+
+.cs-chelp__item:hover {
+	color: var(--cs-red);
+}
+
+.cs-chelp__item:hover svg {
+	transform: translateX(3px);
+}
+
+.cs-chelp__name {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	font-size: 14px;
+	color: var(--cs-muted);
+}
+
+.cs-chelp__name strong {
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--cs-ink);
+	transition: color var(--cs-ease);
+}
+
+.cs-chelp__item:hover .cs-chelp__name strong {
+	color: var(--cs-red);
+}
+
+.cs-cstore {
+	overflow: hidden;
+	border: 1px solid var(--cs-line);
+	border-radius: 24px;
+}
+
+.cs-cstore__map {
+	position: relative;
+	height: 220px;
+	overflow: hidden;
+	background: #e5ebe5;
+}
+
+.cs-cstore__map iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.cs-cstore__roads {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 520px;
+	max-width: none;
+	height: 220px;
+	transform: translateX(-50%);
+}
+
+.cs-cstore__pin {
+	position: absolute;
+	top: 84px;
+	left: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	color: var(--cs-white);
+	background: var(--cs-red);
+	border: 4px solid var(--cs-white);
+	border-radius: 100px;
+	transform: translateX(-50%);
+}
+
+.cs-cstore__body {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 24px 28px;
+	line-height: normal;
+}
+
+.cs-cstore__name {
+	font-size: 20px;
+	font-weight: 900;
+	color: var(--cs-ink);
+}
+
+.cs-cstore__address {
+	font-size: 16px;
+	color: var(--cs-muted);
+}
+
+.cs-cstore__hours {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	font-size: 14px;
+	color: var(--cs-ink);
+}
+
+.cs-cstore__hours div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.cs-cstore__hours dt {
+	font-weight: 500;
+}
+
+.cs-cstore__hours dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+.cs-cstore__hours dd.is-closed {
+	color: var(--cs-red);
+}
+
+.cs-cstore__btn {
+	gap: 10px;
+	width: 100%;
+	padding: 16px 28px;
+	font-size: 16px;
+	line-height: normal;
+	color: var(--cs-ink);
+	background: var(--cs-white);
+	border: 1.5px solid var(--cs-ink);
+}
+
+.cs-cstore__btn:hover {
+	color: var(--cs-white);
+	background: var(--cs-ink);
+	border-color: var(--cs-ink);
+}
+
+/* ==========================================================================
+   FAQ
+   ========================================================================== */
+.cs-cfaq {
+	padding-block: 96px;
+	background: var(--cs-bg);
+}
+
+.cs-cfaq__inner {
+	display: flex;
+	align-items: flex-start;
+	gap: 96px;
+}
+
+.cs-cfaq__side {
+	display: flex;
+	flex: 0 0 520px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+
+.cs-cfaq__text {
+	font-size: 18px;
+	line-height: 28px;
+	color: var(--cs-muted);
+}
+
+.cs-cfaq__btn {
+	gap: 10px;
+	padding: 16px 28px;
+	font-size: 16px;
+	line-height: normal;
+	background: #25d366;
+	border-color: #25d366;
+}
+
+.cs-cfaq__btn:hover {
+	background: #1fb457;
+	border-color: #1fb457;
+}
+
+.cs-cfaq__list {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.cs-cfaq__item {
+	border-bottom: 1px solid var(--cs-line);
+}
+
+.cs-cfaq__item:first-child {
+	border-top: 1px solid var(--cs-line);
+}
+
+.cs-cfaq__q {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-block: 24px;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: normal;
+	color: var(--cs-ink);
+	list-style: none;
+	cursor: pointer;
+}
+
+.cs-cfaq__q::-webkit-details-marker {
+	display: none;
+}
+
+.cs-cfaq__toggle {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	color: var(--cs-ink);
+	background: var(--cs-white);
+	border-radius: 100px;
+	transition: background var(--cs-ease), color var(--cs-ease);
+}
+
+.cs-cfaq__minus,
+.cs-cfaq__item[open] .cs-cfaq__plus {
+	display: none;
+}
+
+.cs-cfaq__item[open] .cs-cfaq__minus {
+	display: block;
+}
+
+.cs-cfaq__item[open] .cs-cfaq__toggle,
+.cs-cfaq__q:hover .cs-cfaq__toggle {
+	color: var(--cs-white);
+	background: var(--cs-ink);
+}
+
+.cs-cfaq__a {
+	margin-top: -12px;
+	padding: 0 52px 24px 0;
+	font-size: 16px;
+	line-height: 26px;
+	color: var(--cs-muted);
+}
+
+/* ==========================================================================
+   Follow
+   ========================================================================== */
+.cs-cfollow {
+	padding-block: 72px;
+}
+
+.cs-cfollow__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 32px;
+}
+
+.cs-cfollow__text {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	line-height: normal;
+}
+
+.cs-cfollow__title {
+	font-size: 28px;
+	font-weight: 900;
+	color: var(--cs-ink);
+}
+
+.cs-cfollow__sub {
+	font-size: 16px;
+	color: var(--cs-muted);
+}
+
+.cs-cfollow__social {
+	display: flex;
+	gap: 12px;
+}
+
+.cs-cfollow__social a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	color: var(--cs-white);
+	background: var(--cs-ink);
+	border-radius: 100px;
+	transition: background var(--cs-ease);
+}
+
+.cs-cfollow__social a:hover {
+	color: var(--cs-white);
+	background: var(--cs-red);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1440px) {
+	.cs-chero__title {
+		font-size: 56px;
+		line-height: 62px;
+	}
+
+	.cs-chero__side,
+	.cs-cside,
+	.cs-cfaq__side {
+		flex-basis: 440px;
+	}
+
+	.cs-channel__value {
+		font-size: 20px;
+	}
+
+	.cs-cmain__inner {
+		gap: 40px;
+	}
+
+	.cs-cfaq__inner {
+		gap: 64px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.cs-chero__top {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 24px;
+	}
+
+	.cs-chero__side {
+		flex-basis: auto;
+		max-width: 640px;
+	}
+
+	.cs-channels {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.cs-cmain__inner {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.cs-cside {
+		display: grid;
+		flex: none;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+}
+
+@media (max-width: 1024px) {
+	.cs-chero__title {
+		font-size: 48px;
+		line-height: 54px;
+	}
+
+	.cs-cmain,
+	.cs-cfaq {
+		padding-block: 80px;
+	}
+
+	.cs-cfaq__inner {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 40px;
+	}
+
+	.cs-cfaq__side {
+		flex-basis: auto;
+		max-width: 640px;
+	}
+
+	.cs-cside {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 768px) {
+	.cs-cfollow__inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+	}
+}
+
+@media (max-width: 640px) {
+	.cs-contact-eyebrow {
+		font-size: 12px;
+		letter-spacing: 1.68px;
+	}
+
+	.cs-contact-title {
+		gap: 6px 8px;
+		font-size: 24px;
+		line-height: 30px;
+		letter-spacing: -0.24px;
+	}
+
+	.cs-contact-title .cs-hl {
+		padding: 0 6px;
+	}
+
+	/* Hero */
+	.cs-chero {
+		padding-block: 24px 48px;
+	}
+
+	.cs-chero__inner {
+		gap: 24px;
+	}
+
+	.cs-chero__crumbs {
+		gap: 8px;
+		font-size: 12px;
+	}
+
+	.cs-chero__top {
+		gap: 16px;
+	}
+
+	.cs-chero__title {
+		font-size: 32px;
+		line-height: 38px;
+		letter-spacing: -0.32px;
+	}
+
+	.cs-chero__text {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	.cs-chero__status {
+		font-size: 12px;
+	}
+
+	.cs-channels {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	.cs-channel {
+		display: grid;
+		grid-template-columns: 44px minmax(0, 1fr);
+		gap: 4px 14px;
+		padding: 16px;
+		border-radius: 16px;
+	}
+
+	.cs-channel__icon {
+		grid-row: 1 / 3;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+	}
+
+	.cs-channel__icon svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	.cs-channel__text {
+		gap: 2px;
+		font-size: 12px;
+	}
+
+	.cs-channel__value {
+		font-size: 16px;
+		letter-spacing: 0;
+	}
+
+	.cs-channel__link {
+		grid-column: 2;
+		gap: 6px;
+		padding-top: 6px;
+		font-size: 14px;
+	}
+
+	.cs-channel__link svg {
+		width: 16px;
+		height: 16px;
+	}
+
+	/* Form */
+	.cs-cmain {
+		padding-block: 48px;
+	}
+
+	.cs-cmain__inner {
+		gap: 24px;
+	}
+
+	.cs-cform {
+		gap: 20px;
+		padding: 24px 16px;
+		border-radius: 20px;
+	}
+
+	.cs-cform__title {
+		font-size: 24px;
+		letter-spacing: -0.48px;
+	}
+
+	.cs-cform__intro {
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	.cs-cform__form {
+		gap: 20px;
+	}
+
+	.cs-cform__row {
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.cs-cform .wpcf7-list-item-label {
+		padding: 8px 14px;
+		font-size: 13px;
+	}
+
+	.cs-cform__attach {
+		align-items: flex-start;
+	}
+
+	.cs-cform__attach-text {
+		white-space: normal;
+	}
+
+	.cs-cform__submit {
+		flex-direction: column-reverse;
+		align-items: stretch;
+		gap: 12px;
+	}
+
+	.cs-cform__note {
+		text-align: center;
+	}
+
+	.cs-cform__btn {
+		gap: 8px;
+		padding: 14px 22px;
+	}
+
+	.cs-chelp {
+		padding: 24px 20px 8px;
+		border-radius: 20px;
+	}
+
+	.cs-chelp__name strong {
+		font-size: 15px;
+	}
+
+	.cs-cstore {
+		border-radius: 20px;
+	}
+
+	.cs-cstore__map {
+		height: 180px;
+	}
+
+	.cs-cstore__roads {
+		height: 180px;
+	}
+
+	.cs-cstore__pin {
+		top: 64px;
+	}
+
+	.cs-cstore__body {
+		padding: 20px;
+	}
+
+	.cs-cstore__btn {
+		padding: 14px 22px;
+	}
+
+	/* FAQ */
+	.cs-cfaq {
+		padding-block: 48px;
+	}
+
+	.cs-cfaq__inner {
+		gap: 24px;
+	}
+
+	.cs-cfaq__side {
+		gap: 16px;
+	}
+
+	.cs-cfaq__text {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	.cs-cfaq__btn {
+		width: 100%;
+		gap: 8px;
+		padding: 14px 22px;
+	}
+
+	.cs-cfaq__q {
+		padding-block: 18px;
+		font-size: 16px;
+	}
+
+	.cs-cfaq__toggle {
+		width: 32px;
+		height: 32px;
+	}
+
+	.cs-cfaq__a {
+		margin-top: -6px;
+		padding: 0 40px 18px 0;
+		font-size: 14px;
+		line-height: 22px;
+	}
+
+	/* Follow */
+	.cs-cfollow {
+		padding-block: 48px;
+	}
+
+	.cs-cfollow__title {
+		font-size: 22px;
+	}
+
+	.cs-cfollow__sub {
+		font-size: 14px;
+	}
+
+	.cs-cfollow__social a {
+		width: 52px;
+		height: 52px;
+	}
+
+	.cs-cfollow__social svg {
+		width: 24px;
+		height: 24px;
+	}
+}
