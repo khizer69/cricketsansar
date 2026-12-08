@@ -1,0 +1,1073 @@
+/**
+ * Cricket Sansar: My account pages.
+ * There is no Figma frame for these pages; they follow the cart and checkout
+ * (head band, cards, pills). Notices, inputs, buttons and the order details
+ * table come from checkout.css, which is loaded on these pages too.
+ */
+
+/* ==========================================================================
+   Layout: menu card + content
+   ========================================================================== */
+.cs-myaccount {
+	display: grid;
+	grid-template-columns: 320px minmax(0, 1fr);
+	gap: 48px;
+	align-items: start;
+}
+
+.cs-myaccount__content {
+	min-width: 0;
+}
+
+.cs-myaccount__content > .woocommerce-notices-wrapper:empty {
+	display: none;
+}
+
+/* ==========================================================================
+   Menu
+   ========================================================================== */
+.cs-anav {
+	position: sticky;
+	top: 140px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 20px;
+	border: 1px solid var(--cs-line);
+	border-radius: 24px;
+}
+
+.cs-anav__user {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 8px;
+	padding: 4px 4px 20px;
+	border-bottom: 1px solid var(--cs-line);
+}
+
+.cs-anav__avatar {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	font-size: 15px;
+	font-weight: 900;
+	color: var(--cs-white);
+	background: var(--cs-red);
+	border-radius: 50%;
+}
+
+.cs-anav__who {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	font-size: 13px;
+	line-height: normal;
+	color: var(--cs-muted);
+}
+
+.cs-anav__who strong {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--cs-ink);
+}
+
+.cs-anav__who strong,
+.cs-anav__who span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cs-anav__list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cs-anav__list a,
+.cs-anav__logout {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 14px;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: normal;
+	color: var(--cs-muted);
+	border-radius: 14px;
+	transition: background var(--cs-ease), color var(--cs-ease);
+}
+
+.cs-anav__list svg,
+.cs-anav__logout svg {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+}
+
+.cs-anav__list a:hover {
+	color: var(--cs-ink);
+	background: var(--cs-bg);
+}
+
+.cs-anav__list .is-active a {
+	color: var(--cs-white);
+	background: var(--cs-ink);
+}
+
+.cs-anav__logout {
+	margin-top: 8px;
+	padding-top: 16px;
+	border-top: 1px solid var(--cs-line);
+	border-radius: 0;
+}
+
+.cs-anav__logout:hover {
+	color: var(--cs-red);
+}
+
+/* ==========================================================================
+   Orders
+   ========================================================================== */
+.cs-orders {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cs-ocard {
+	overflow: hidden;
+	border: 1px solid var(--cs-line);
+	border-radius: 20px;
+	transition: border-color var(--cs-ease), box-shadow var(--cs-ease);
+}
+
+.cs-ocard:hover {
+	border-color: #cfcbdc;
+	box-shadow: var(--cs-shadow);
+}
+
+.cs-ocard__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 24px;
+	background: var(--cs-bg);
+}
+
+.cs-ocard__id {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 14px;
+	line-height: normal;
+}
+
+.cs-ocard__number {
+	font-size: 17px;
+	font-weight: 800;
+	color: var(--cs-ink);
+}
+
+.cs-ocard__number:hover {
+	color: var(--cs-red);
+}
+
+.cs-ocard__date {
+	font-size: 13px;
+	color: var(--cs-muted);
+}
+
+/* Status pill */
+.cs-status {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: normal;
+	white-space: nowrap;
+	border-radius: 100px;
+}
+
+.cs-status::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	background: currentColor;
+	border-radius: 50%;
+}
+
+.cs-status--done {
+	color: #1f994d;
+	background: #e8faed;
+}
+
+.cs-status--active {
+	color: #1d4fd8;
+	background: #e8eeff;
+}
+
+.cs-status--waiting {
+	color: #a35a00;
+	background: #fdf1de;
+}
+
+.cs-status--stopped {
+	color: var(--cs-red);
+	background: var(--cs-red-tint);
+}
+
+.cs-ocard__body {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 20px;
+	align-items: center;
+	padding: 20px 24px;
+}
+
+.cs-ocard__thumbs {
+	display: flex;
+	padding-left: 10px;
+}
+
+.cs-ocard__thumb {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin-left: -10px;
+	overflow: hidden;
+	background: var(--cs-bg);
+	border: 2px solid var(--cs-white);
+	border-radius: 14px;
+}
+
+.cs-ocard__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.cs-ocard__thumb--more {
+	font-size: 13px;
+	font-weight: 800;
+	color: var(--cs-ink);
+}
+
+.cs-ocard__items {
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--cs-muted);
+}
+
+.cs-ocard__total {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 2px;
+	line-height: normal;
+	text-align: right;
+}
+
+.cs-ocard__total strong {
+	font-size: 18px;
+	font-weight: 800;
+	color: var(--cs-ink);
+}
+
+.cs-ocard__total span {
+	font-size: 13px;
+	color: var(--cs-muted);
+}
+
+.cs-ocard__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	padding: 0 24px 20px;
+}
+
+.cs-ocard__foot:not(:has(*)) {
+	display: none;
+}
+
+.cs-ocard__extra {
+	font-size: 14px;
+	color: var(--cs-ink);
+}
+
+.cs-ocard__extra > span {
+	color: var(--cs-muted);
+}
+
+.cs-ocard__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.cs-ocard__btn {
+	padding: 10px 20px;
+	font-size: 14px;
+}
+
+.cs-orders__pages {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 24px;
+}
+
+.cs-orders__pages .cs-flow-btn {
+	gap: 6px;
+	padding: 12px 20px;
+	font-size: 14px;
+}
+
+/* Empty state */
+.cs-account-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 56px 24px;
+	text-align: center;
+	background: var(--cs-bg);
+	border-radius: 24px;
+}
+
+.cs-account-empty__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 80px;
+	height: 80px;
+	margin-bottom: 4px;
+	color: var(--cs-red);
+	background: var(--cs-white);
+	border-radius: 50%;
+}
+
+.cs-account-empty__icon svg {
+	width: 32px;
+	height: 32px;
+}
+
+.cs-account-empty__title {
+	font-size: 26px;
+	font-weight: 900;
+	line-height: normal;
+	letter-spacing: -0.52px;
+	color: var(--cs-ink);
+}
+
+.cs-account-empty__text {
+	max-width: 440px;
+	margin-bottom: 8px;
+	font-size: 15px;
+	line-height: 22px;
+	color: var(--cs-muted);
+}
+
+/* ==========================================================================
+   Dashboard
+   ========================================================================== */
+.cs-dash {
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+}
+
+.cs-dash__title {
+	margin-bottom: 8px;
+	font-size: 30px;
+	font-weight: 900;
+	line-height: normal;
+	letter-spacing: -0.6px;
+	color: var(--cs-ink);
+}
+
+.cs-dash__text {
+	max-width: 640px;
+	font-size: 16px;
+	line-height: 24px;
+	color: var(--cs-muted);
+}
+
+.cs-dash__text a {
+	font-weight: 700;
+	color: var(--cs-red);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.cs-dash__tiles {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cs-dash__tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	height: 100%;
+	padding: 24px;
+	color: var(--cs-ink);
+	border: 1px solid var(--cs-line);
+	border-radius: 20px;
+	transition: border-color var(--cs-ease), box-shadow var(--cs-ease);
+}
+
+.cs-dash__tile:hover {
+	color: var(--cs-ink);
+	border-color: var(--cs-ink);
+	box-shadow: var(--cs-shadow);
+}
+
+.cs-dash__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	color: var(--cs-red);
+	background: var(--cs-red-tint);
+	border-radius: 14px;
+}
+
+.cs-dash__icon svg {
+	width: 24px;
+	height: 24px;
+}
+
+.cs-dash__tile-text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--cs-muted);
+}
+
+.cs-dash__tile-text strong {
+	font-size: 17px;
+	font-weight: 800;
+	color: var(--cs-ink);
+}
+
+.cs-dash__arrow {
+	position: absolute;
+	top: 24px;
+	right: 24px;
+	transition: transform var(--cs-ease);
+}
+
+.cs-dash__tile:hover .cs-dash__arrow {
+	transform: translateX(3px);
+}
+
+.cs-dash__help {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	font-size: 15px;
+	line-height: 22px;
+	color: var(--cs-muted);
+	background: var(--cs-bg);
+	border-radius: 20px;
+}
+
+.cs-dash__help strong {
+	color: var(--cs-ink);
+}
+
+.cs-dash__help .cs-flow-btn {
+	padding: 12px 22px;
+	font-size: 15px;
+}
+
+/* ==========================================================================
+   Content headings, addresses, forms
+   ========================================================================== */
+.cs-myaccount__content h2,
+.cs-myaccount__content h3,
+.cs-myaccount__content legend {
+	font-weight: 900;
+	line-height: normal;
+	color: var(--cs-ink);
+}
+
+.cs-myaccount__content > p,
+.cs-myaccount__content > form > p:not(.form-row) {
+	font-size: 15px;
+	line-height: 22px;
+	color: var(--cs-muted);
+}
+
+/* View order intro: "Order #1 was placed on … and is currently Processing." */
+.cs-myaccount__content > p mark {
+	font-weight: 700;
+	color: var(--cs-ink);
+	background: none;
+}
+
+.cs-account-page--view-order .cs-myaccount__content > p:first-of-type {
+	margin-bottom: 24px;
+	padding: 16px 20px;
+	background: var(--cs-bg);
+	border-radius: 16px;
+}
+
+/* Order updates (notes) on the view order page */
+.cs-myaccount__content .woocommerce-OrderUpdates {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 16px 0 32px;
+	padding: 0;
+	list-style: none;
+}
+
+.cs-myaccount__content .woocommerce-OrderUpdate {
+	padding: 16px 20px;
+	font-size: 15px;
+	border-left: 3px solid var(--cs-red);
+	background: var(--cs-bg);
+	border-radius: 0 14px 14px 0;
+}
+
+.cs-myaccount__content .woocommerce-OrderUpdate-meta {
+	margin-bottom: 4px;
+	font-size: 13px;
+	color: var(--cs-muted);
+}
+
+/* Addresses */
+.cs-myaccount__content .woocommerce-Addresses {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 20px;
+}
+
+.cs-myaccount__content .woocommerce-Addresses::before,
+.cs-myaccount__content .woocommerce-Addresses::after {
+	display: none;
+}
+
+.cs-myaccount__content .woocommerce-Address {
+	padding: 24px;
+	border: 1px solid var(--cs-line);
+	border-radius: 20px;
+}
+
+.cs-myaccount__content .woocommerce-Address-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.cs-myaccount__content .woocommerce-Address-title h2,
+.cs-myaccount__content .woocommerce-Address-title h3 {
+	font-size: 18px;
+}
+
+.cs-myaccount__content .woocommerce-Address-title .edit {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--cs-red);
+}
+
+.cs-myaccount__content .woocommerce-Address address {
+	font-size: 15px;
+	font-style: normal;
+	line-height: 24px;
+	color: var(--cs-ink);
+}
+
+/* Forms: edit account, edit address, sign in, register, lost password */
+.cs-account-page .woocommerce-EditAccountForm,
+.cs-account-page .woocommerce-address-fields__field-wrapper,
+.cs-account-page .woocommerce-ResetPassword,
+.cs-account-page form.login,
+.cs-account-page form.register {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px 16px;
+}
+
+.cs-account-page .woocommerce-address-fields > h2,
+.cs-account-page .woocommerce-address-fields > h3,
+.cs-myaccount__content form > h2,
+.cs-myaccount__content form > h3 {
+	margin-bottom: 20px;
+	font-size: 22px;
+}
+
+.cs-account-page .form-row {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	grid-column: 1 / -1;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.cs-account-page .form-row-first {
+	grid-column: 1;
+}
+
+.cs-account-page .form-row-last {
+	grid-column: 2;
+}
+
+.cs-account-page .clear {
+	display: none;
+}
+
+.cs-account-page form > p:not(.form-row),
+.cs-account-page form > div:not(.woocommerce-address-fields__field-wrapper),
+.cs-account-page form > fieldset,
+.cs-account-page form .woocommerce-privacy-policy-text {
+	grid-column: 1 / -1;
+}
+
+.cs-account-page .form-row label:not(.woocommerce-form__label-for-checkbox) {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--cs-ink);
+}
+
+.cs-account-page .form-row .required {
+	color: var(--cs-red);
+	text-decoration: none;
+	border: 0;
+}
+
+.cs-account-page .form-row em,
+.cs-account-page .form-row #account_display_name_description {
+	font-size: 13px;
+	font-style: normal;
+	color: var(--cs-muted);
+}
+
+.cs-account-page .password-input {
+	position: relative;
+	display: block;
+}
+
+.cs-account-page .show-password-input {
+	position: absolute;
+	top: 50%;
+	right: 14px;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	background: none;
+	border: 0;
+	transform: translateY(-50%);
+	cursor: pointer;
+}
+
+.cs-account-page .show-password-input::after {
+	content: "";
+	display: block;
+	width: 20px;
+	height: 20px;
+	margin: auto;
+	background: var(--cs-muted);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M1.67 10S4.67 4.17 10 4.17 18.33 10 18.33 10 15.33 15.83 10 15.83 1.67 10 1.67 10Z'/%3E%3Ccircle cx='10' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M1.67 10S4.67 4.17 10 4.17 18.33 10 18.33 10 15.33 15.83 10 15.83 1.67 10 1.67 10Z'/%3E%3Ccircle cx='10' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.cs-account-page .show-password-input.display-password::after {
+	background: var(--cs-ink);
+}
+
+/* Password change box */
+.cs-account-page fieldset {
+	display: grid;
+	gap: 20px;
+	margin: 8px 0 0;
+	padding: 24px;
+	border: 1px solid var(--cs-line);
+	border-radius: 20px;
+}
+
+.cs-account-page fieldset legend {
+	padding: 0 8px;
+	font-size: 17px;
+}
+
+/* Submit buttons */
+.cs-account-page form .button,
+.cs-account-page form button[type="submit"] {
+	justify-self: start;
+	gap: 10px;
+	padding: 16px 32px;
+	font-size: 16px;
+	line-height: normal;
+}
+
+.cs-account-page .woocommerce-address-fields > p:last-child {
+	margin-top: 24px;
+}
+
+/* Sign in and register */
+.cs-account-page--login .u-columns,
+.cs-account-page--login > .cs-container > .woocommerce {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px;
+	align-items: start;
+}
+
+.cs-account-page--login .u-columns {
+	grid-column: 1 / -1;
+}
+
+.cs-account-page--login .u-columns::before,
+.cs-account-page--login .u-columns::after {
+	display: none;
+}
+
+.cs-account-page--login .woocommerce-notices-wrapper {
+	grid-column: 1 / -1;
+}
+
+.cs-account-page--login .woocommerce-notices-wrapper:empty {
+	display: none;
+}
+
+/* Without registration, the sign in card is centred on its own. */
+.cs-account-page--login .cs-container > .woocommerce > h2,
+.cs-account-page--login .cs-container > .woocommerce > form.login {
+	grid-column: 1 / -1;
+	width: 100%;
+	max-width: 560px;
+	margin-inline: auto;
+}
+
+.cs-account-page--login .u-column1,
+.cs-account-page--login .u-column2,
+.cs-account-page--login .cs-container > .woocommerce > form.login {
+	padding: 32px;
+	border: 1px solid var(--cs-line);
+	border-radius: 24px;
+}
+
+.cs-account-page--login .u-column2 {
+	background: var(--cs-bg);
+	border-color: var(--cs-bg);
+}
+
+.cs-account-page--login .u-column1 > h2,
+.cs-account-page--login .u-column2 > h2 {
+	margin-bottom: 20px;
+	font-size: 24px;
+	font-weight: 900;
+	color: var(--cs-ink);
+}
+
+.cs-account-page--login form.login,
+.cs-account-page--login form.register {
+	margin: 0;
+}
+
+.cs-account-page--login form .form-row:has(.woocommerce-form-login__rememberme) {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.cs-account-page--login .woocommerce-form-login__rememberme {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--cs-ink);
+}
+
+.cs-account-page--login .lost_password {
+	grid-column: 1 / -1;
+	font-size: 14px;
+}
+
+.cs-account-page--login .lost_password a {
+	font-weight: 700;
+	color: var(--cs-red);
+}
+
+.cs-account-page--login form.register > p:not(.form-row),
+.cs-account-page--login form.register .woocommerce-privacy-policy-text {
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--cs-muted);
+}
+
+.cs-account-page--lost-password .woocommerce-ResetPassword {
+	max-width: 560px;
+	padding: 32px;
+	border: 1px solid var(--cs-line);
+	border-radius: 24px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1200px) {
+	.cs-myaccount {
+		grid-template-columns: 280px minmax(0, 1fr);
+		gap: 32px;
+	}
+
+	.cs-dash__tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Tablet and phone: the menu becomes a row of pills above the content. */
+@media (max-width: 1024px) {
+	.cs-myaccount {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+	}
+
+	.cs-anav {
+		position: static;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+	}
+
+	.cs-anav__user {
+		margin-bottom: 4px;
+		padding: 0 0 16px;
+	}
+
+	.cs-anav__list {
+		flex-direction: row;
+		gap: 8px;
+		margin-right: calc(var(--cs-gutter) * -1);
+		padding-right: var(--cs-gutter);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.cs-anav__list::-webkit-scrollbar {
+		display: none;
+	}
+
+	.cs-anav__list a {
+		flex-shrink: 0;
+		gap: 8px;
+		padding: 10px 16px;
+		font-size: 14px;
+		white-space: nowrap;
+		border: 1px solid var(--cs-line);
+		border-radius: 100px;
+	}
+
+	.cs-anav__list svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.cs-anav__list .is-active a {
+		border-color: var(--cs-ink);
+	}
+
+	.cs-anav__logout {
+		display: none;
+	}
+
+	.cs-account-page--login .u-columns,
+	.cs-account-page--login > .cs-container > .woocommerce {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	/* Order card: photos and total on one line, names below, actions full width */
+	.cs-ocard__head {
+		align-items: flex-start;
+		padding: 14px 16px;
+	}
+
+	.cs-ocard__id {
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.cs-ocard__number {
+		font-size: 15px;
+	}
+
+	.cs-ocard__date {
+		font-size: 12px;
+	}
+
+	.cs-status {
+		padding: 5px 10px;
+		font-size: 12px;
+	}
+
+	.cs-ocard__body {
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 12px 14px;
+		padding: 16px;
+	}
+
+	.cs-ocard__thumb {
+		width: 48px;
+		height: 48px;
+		border-radius: 12px;
+	}
+
+	.cs-ocard__items {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		font-size: 13px;
+		line-height: 18px;
+	}
+
+	.cs-ocard__total strong {
+		font-size: 16px;
+	}
+
+	.cs-ocard__foot {
+		padding: 0 16px 16px;
+	}
+
+	.cs-ocard__actions {
+		width: 100%;
+		margin-left: 0;
+	}
+
+	.cs-ocard__btn {
+		flex: 1 1 0;
+		padding: 12px 16px;
+	}
+
+	.cs-account-empty {
+		padding: 40px 20px;
+		border-radius: 20px;
+	}
+
+	.cs-account-empty__title {
+		font-size: 22px;
+	}
+
+	.cs-dash__title {
+		font-size: 24px;
+	}
+
+	.cs-dash__text {
+		font-size: 15px;
+		line-height: 22px;
+	}
+
+	.cs-dash__tiles {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+	}
+
+	.cs-dash__tile {
+		flex-direction: row;
+		align-items: center;
+		padding: 16px;
+		border-radius: 16px;
+	}
+
+	.cs-dash__icon {
+		flex-shrink: 0;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+	}
+
+	.cs-dash__arrow {
+		position: static;
+		flex-shrink: 0;
+		margin-left: auto;
+	}
+
+	.cs-dash__help {
+		padding: 16px;
+		font-size: 14px;
+	}
+
+	.cs-dash__help .cs-flow-btn {
+		width: 100%;
+	}
+
+	.cs-myaccount__content .woocommerce-Addresses {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cs-myaccount__content .woocommerce-Address {
+		padding: 20px 16px;
+		border-radius: 16px;
+	}
+
+	.cs-account-page .woocommerce-EditAccountForm,
+	.cs-account-page .woocommerce-address-fields__field-wrapper,
+	.cs-account-page form.login,
+	.cs-account-page form.register {
+		gap: 16px 12px;
+	}
+
+	.cs-account-page form .button,
+	.cs-account-page form button[type="submit"] {
+		justify-self: stretch;
+		padding: 14px 22px;
+	}
+
+	.cs-account-page fieldset {
+		padding: 20px 16px;
+		border-radius: 16px;
+	}
+
+	.cs-account-page--login .u-column1,
+	.cs-account-page--login .u-column2,
+	.cs-account-page--login .cs-container > .woocommerce > form.login,
+	.cs-account-page--lost-password .woocommerce-ResetPassword {
+		padding: 24px 16px;
+		border-radius: 20px;
+	}
+}
