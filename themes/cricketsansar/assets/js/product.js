@@ -454,4 +454,121 @@
 			reviewToggle.click();
 		}
 	}
+
+	/* ------------------------------------------------------------------
+	 * Bat size guide (inc/size-guide.php): opens on the size picked on
+	 * the product; a bat in the lineup highlights its row.
+	 * ------------------------------------------------------------------ */
+	var guide = document.querySelector('[data-cs-size-guide]');
+	if (guide) {
+		var guideBody = guide.querySelector('.cs-sg__body');
+		var guideClose = guide.querySelector('.cs-sg__close');
+		var guideFocus = null;
+		var guideTimer;
+
+		var setGuideSize = function (key, scroll) {
+			var row = null;
+			guide.querySelectorAll('[data-cs-sg-size]').forEach(function (bat) {
+				var on = bat.getAttribute('data-cs-sg-size') === key;
+				bat.classList.toggle('is-active', on);
+				bat.setAttribute('aria-pressed', on ? 'true' : 'false');
+			});
+			guide.querySelectorAll('[data-cs-sg-row]').forEach(function (item) {
+				var on = item.getAttribute('data-cs-sg-row') === key;
+				item.classList.toggle('is-active', on);
+				if (on) {
+					row = item;
+				}
+			});
+			// Bring the row into view inside the modal, not the page.
+			if (scroll && row) {
+				var top = row.getBoundingClientRect().top - guideBody.getBoundingClientRect().top;
+				var bottom = top + row.offsetHeight;
+				if (top < 0 || bottom > guideBody.clientHeight) {
+					guideBody.scrollBy({ top: bottom - guideBody.clientHeight + 24, behavior: 'smooth' });
+				}
+			}
+		};
+
+		var openGuide = function (opener) {
+			var picked = document.querySelector('[name="attribute_pa_size"]');
+			if (picked && picked.value && guide.querySelector('[data-cs-sg-size="' + picked.value + '"]')) {
+				setGuideSize(picked.value, false);
+			}
+			guideFocus = opener || document.activeElement;
+			window.clearTimeout(guideTimer);
+			guide.hidden = false;
+			guideBody.scrollTop = 0;
+			document.body.classList.add('cs-drawer-open');
+			// Next frame, so the opening transition runs.
+			window.requestAnimationFrame(function () {
+				window.requestAnimationFrame(function () {
+					guide.classList.add('is-open');
+				});
+			});
+			guideClose.focus({ preventScroll: true });
+		};
+
+		var closeGuide = function () {
+			if (guide.hidden) {
+				return;
+			}
+			guide.classList.remove('is-open');
+			document.body.classList.remove('cs-drawer-open');
+			guideTimer = window.setTimeout(function () {
+				guide.hidden = true;
+			}, 400);
+			if (guideFocus && guideFocus.focus) {
+				guideFocus.focus({ preventScroll: true });
+			}
+		};
+
+		document.addEventListener('click', function (event) {
+			var opener = event.target.closest('[data-cs-sg-open]');
+			if (opener) {
+				event.preventDefault();
+				openGuide(opener);
+				return;
+			}
+			if (guide.hidden) {
+				return;
+			}
+			if (event.target.closest('[data-cs-sg-close]')) {
+				closeGuide();
+				return;
+			}
+			var bat = event.target.closest('[data-cs-sg-size]');
+			if (bat) {
+				setGuideSize(bat.getAttribute('data-cs-sg-size'), true);
+			}
+		});
+
+		guide.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape') {
+				closeGuide();
+				return;
+			}
+			if (event.key !== 'Tab') {
+				return;
+			}
+			var items = Array.prototype.filter.call(
+				guide.querySelectorAll('a[href], button:not([disabled])'),
+				function (el) {
+					return el.offsetParent !== null;
+				}
+			);
+			if (!items.length) {
+				return;
+			}
+			var first = items[0];
+			var last = items[items.length - 1];
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		});
+	}
 })();

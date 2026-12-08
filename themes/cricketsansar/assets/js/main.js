@@ -644,7 +644,7 @@
 	} );
 
 	/* ----------------------------------------------------------------------
-	   Matchday kit: hovering a photo dot lifts its list row and the other way
+	   Matchday kit: hovering a photo dot highlights its row number and the other way
 	   round (as on cricketershop.com). Dots and rows are links to the product.
 	   ---------------------------------------------------------------------- */
 	document.querySelectorAll( '[data-cs-kit]' ).forEach( function ( kit ) {

@@ -129,6 +129,9 @@ $cs_wa     = function_exists( 'cs_catalog_cta_settings' ) ? cs_catalog_cta_setti
 $cs_wa_msg = sprintf( __( 'Hi, can I see real photos of the %s before I order?', 'cricketsansar' ), $cs_product->get_name() );
 $cs_wa_url = '' !== $cs_wa ? 'https://wa.me/' . rawurlencode( $cs_wa ) . '?text=' . rawurlencode( $cs_wa_msg ) : cs_page_url( 'contact', home_url( '/' ) );
 
+// Bats with a size choice get the size guide modal (inc/size-guide.php).
+$cs_size_guide = isset( $cs_attributes['pa_size'] ) && function_exists( 'cs_size_guide' ) && cs_product_is_bat( $cs_id );
+
 $cs_data = array(
 	'price'      => $cs_price,
 	'variations' => $cs_variations,
@@ -289,7 +292,7 @@ $cs_data = array(
 								<strong data-cs-attr-name><?php echo esc_html( $cs_name ); ?></strong>
 							</p>
 							<?php if ( 'pa_size' === $cs_attr ) : ?>
-								<a class="cs-pdp-size__guide" href="<?php echo esc_url( cs_page_url( 'size-guide' ) ); ?>"><?php esc_html_e( 'Size guide', 'cricketsansar' ); ?></a>
+								<a class="cs-pdp-size__guide" href="<?php echo esc_url( cs_page_url( 'size-guide' ) ); ?>"<?php echo $cs_size_guide ? ' data-cs-sg-open aria-haspopup="dialog" aria-controls="cs-size-guide"' : ''; ?>><?php esc_html_e( 'Size guide', 'cricketsansar' ); ?></a>
 							<?php endif; ?>
 						</div>
 						<input type="hidden" name="<?php echo esc_attr( $cs_key ); ?>" value="<?php echo esc_attr( $cs_value ); ?>" data-cs-attr-input>
@@ -489,3 +492,8 @@ $cs_data = array(
 		<div class="cs-pdp-video__frame" data-cs-video-frame></div>
 	</div>
 </div>
+
+<?php
+if ( $cs_size_guide ) {
+	cs_size_guide( isset( $cs_selected['pa_size'] ) ? $cs_selected['pa_size'] : 'sh' );
+}

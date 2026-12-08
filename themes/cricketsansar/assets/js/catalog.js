@@ -533,7 +533,6 @@
 				'<span class="cs-skel cs-skel--line cs-skel--short"></span>' +
 				'<span class="cs-skel cs-skel--line"></span>' +
 				'<span class="cs-skel cs-skel--line cs-skel--price"></span>' +
-				'<span class="cs-skel cs-skel--foot"></span>' +
 				'</span>';
 			list.appendChild(card);
 		}

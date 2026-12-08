@@ -2428,11 +2428,6 @@ html:not(.cs-js) .cs-sort:focus-within .cs-sort__list {
 	height: 20px;
 }
 
-.cs-skel--foot {
-	height: 26px;
-	margin-top: 4px;
-}
-
 @keyframes cs-skel-shimmer {
 	from {
 		background-position: 100% 0;
@@ -2476,10 +2471,6 @@ html:not(.cs-js) .cs-sort:focus-within .cs-sort__list {
 	.cs-skel--price {
 		height: 16px;
 	}
-
-	.cs-skel--foot {
-		height: 30px;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2489,8 +2480,8 @@ html:not(.cs-js) .cs-sort:focus-within .cs-sort__list {
 }
 
 /* Skeleton cards are exactly as tall as the real cards, so the grid does
-   not jump when the products arrive (desktop 450px, mobile 325px):
-   category 15, title 22, price 23, footer 26 (desktop). */
+   not jump when the products arrive: category 15, title two lines 44 and
+   price 23 (desktop). */
 .cs-skel--short {
 	height: 15px;
 }
@@ -2499,17 +2490,16 @@ html:not(.cs-js) .cs-sort:focus-within .cs-sort__list {
 	height: 22px;
 }
 
+.cs-skel-card__body .cs-skel--line:not(.cs-skel--short):not(.cs-skel--price) {
+	height: 44px;
+}
+
 .cs-skel--price {
 	height: 23px;
 }
 
-.cs-skel--foot {
-	height: 26px;
-	margin-top: 0;
-}
-
 @media (max-width: 640px) {
-	/* Category 12, title two lines 36, price 25, footer 36. */
+	/* Category 12, title two lines 36, price 21. */
 	.cs-skel-card__body {
 		gap: 4px;
 	}
@@ -2518,18 +2508,14 @@ html:not(.cs-js) .cs-sort:focus-within .cs-sort__list {
 		height: 12px;
 	}
 
-	.cs-skel--line {
+	.cs-skel--line,
+	.cs-skel-card__body .cs-skel--line:not(.cs-skel--short):not(.cs-skel--price) {
 		height: 36px;
 	}
 
 	.cs-skel--price {
 		height: 21px;
 		margin-top: 4px;
-	}
-
-	.cs-skel--foot {
-		height: 30px;
-		margin-top: 6px;
 	}
 }
 

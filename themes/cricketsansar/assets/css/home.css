@@ -1118,35 +1118,16 @@
 	}
 
 	.cs-products--carousel .cs-card__badge,
-	.cs-products--carousel .cs-card__was,
-	.cs-products--carousel .cs-card__stock {
+	.cs-products--carousel .cs-card__was {
 		display: none;
-	}
-
-	.cs-products--carousel .cs-card__body {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: center;
-		gap: 4px 8px;
-	}
-
-	.cs-products--carousel .cs-card__cat,
-	.cs-products--carousel .cs-card__title {
-		grid-column: 1 / -1;
 	}
 
 	.cs-products--carousel .cs-card__title {
 		line-height: normal;
 	}
 
-	.cs-products--carousel .cs-card__price,
-	.cs-products--carousel .cs-card__foot {
+	.cs-products--carousel .cs-card__price {
 		padding-top: 4px;
-	}
-
-	.cs-products--carousel .cs-card__add {
-		width: 32px;
-		height: 32px;
 	}
 }
 
@@ -1619,14 +1600,6 @@
 	background: var(--cs-bg);
 	border: 1px solid transparent;
 	border-radius: var(--cs-radius);
-	transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s, background 0.2s;
-}
-
-.cs-kit__row.is-active {
-	background: var(--cs-white);
-	border-color: var(--cs-ink);
-	box-shadow: 0 10px 24px rgba(10, 6, 26, 0.1);
-	transform: translateX(4px);
 }
 
 .cs-kit__row:hover {

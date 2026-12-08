@@ -20,8 +20,6 @@ if ( ! is_a( $product, WC_Product::class ) || ! $product->is_visible() ) {
 
 $cs_price    = cs_product_price_parts( $product );
 $cs_category = cs_product_first_category( $product );
-$cs_in_stock = $product->is_in_stock();
-$cs_ajax     = $product->is_purchasable() && $cs_in_stock && $product->supports( 'ajax_add_to_cart' );
 ?>
 <li <?php wc_product_class( 'cs-card', $product ); ?>>
 	<div class="cs-card__media">
@@ -65,22 +63,5 @@ $cs_ajax     = $product->is_purchasable() && $cs_in_stock && $product->supports(
 				<?php endif; ?>
 			</p>
 		<?php endif; ?>
-
-		<div class="cs-card__foot">
-			<span class="cs-card__stock<?php echo $cs_in_stock ? '' : ' cs-card__stock--out'; ?>">
-				<?php echo $cs_in_stock ? esc_html__( 'In stock', 'cricketsansar' ) : esc_html__( 'Out of stock', 'cricketsansar' ); ?>
-			</span>
-			<span class="cs-card__view" aria-hidden="true"><?php esc_html_e( 'View', 'cricketsansar' ); ?><?php cs_icon( 'arrow-bold-14' ); ?></span>
-			<a
-				class="cs-card__add"<?php echo $cs_ajax ? ' data-cs-cart-add="' . esc_attr( $product->get_id() ) . '"' : ''; ?>
-				href="<?php echo esc_url( $product->add_to_cart_url() ); ?>"
-				data-product_id="<?php echo esc_attr( $product->get_id() ); ?>"
-				data-quantity="1"
-				rel="nofollow"
-				aria-label="<?php echo esc_attr( $product->add_to_cart_description() ); ?>"
-			>
-				<?php cs_icon( 'plus-14' ); ?>
-			</a>
-		</div>
 	</div>
 </li>
