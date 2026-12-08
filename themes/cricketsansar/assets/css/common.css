@@ -445,8 +445,11 @@
 }
 
 /* Category, title and price. */
+/* The body fills the card, so the price sits on the bottom edge whether
+   the title takes one line or two. */
 .cs-card__body {
 	display: flex;
+	flex: 1;
 	flex-direction: column;
 	gap: 10px;
 	padding: 16px;
@@ -494,6 +497,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
+	margin-top: auto;
 	line-height: normal;
 }
 

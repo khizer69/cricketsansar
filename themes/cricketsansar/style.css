@@ -566,20 +566,17 @@ textarea:focus {
 	transition: opacity var(--cs-ease);
 }
 
-/* Red text and underline on hover, and by default on the current section. */
+/* Red text and underline on hover only (no active state). */
 .cs-nav__link:hover,
-.cs-nav__item.is-current > .cs-nav__link,
 .cs-nav__item--sale .cs-nav__link {
 	color: var(--cs-red);
 }
 
-.cs-nav__item.is-current > .cs-nav__link .cs-icon,
 .cs-nav__link:hover .cs-icon {
 	color: var(--cs-red);
 }
 
 .cs-nav__item.is-open > .cs-nav__link::after,
-.cs-nav__item.is-current > .cs-nav__link::after,
 .cs-nav__link:hover::after {
 	opacity: 1;
 }
@@ -2611,7 +2608,6 @@ html:not(.cs-js) .cs-nav__item--mega:hover > .cs-mega .cs-mega__inner,
 	}
 
 	.cs-nav--fx .cs-nav__item.is-open > .cs-nav__link::after,
-	.cs-nav--fx .cs-nav__item.is-current > .cs-nav__link::after,
 	.cs-nav--fx .cs-nav__link:hover::after {
 		transform: scaleX(1);
 	}
