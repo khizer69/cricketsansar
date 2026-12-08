@@ -184,7 +184,10 @@
 			} );
 		};
 
+		var subsTimer;
+
 		var openDrawer = function () {
+			clearTimeout( subsTimer );
 			lastFocus = document.activeElement;
 			drawer.classList.add( 'is-open' );
 			document.body.classList.add( 'cs-drawer-open' );
@@ -203,7 +206,9 @@
 			openButtons.forEach( function ( button ) {
 				button.setAttribute( 'aria-expanded', 'false' );
 			} );
-			closeSubs();
+			// Reset submenus once the drawer has slid away, not during.
+			clearTimeout( subsTimer );
+			subsTimer = setTimeout( closeSubs, 350 );
 			if ( lastFocus ) {
 				lastFocus.focus();
 			}
@@ -228,8 +233,10 @@
 					sub.classList.add( 'is-active' );
 					subButton.setAttribute( 'aria-expanded', 'true' );
 					var back = sub.querySelector( '[data-cs-sub-back]' );
+					// The view is still off to the right; don't let focus
+					// scroll the panel sideways to reach it.
 					if ( back ) {
-						back.focus();
+						back.focus( { preventScroll: true } );
 					}
 				}
 				return;

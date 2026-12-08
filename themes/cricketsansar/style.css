@@ -919,8 +919,9 @@ html:not(.cs-js) .cs-nav__item--mega:hover > .cs-mega,
 	position: fixed;
 	inset: 0;
 	z-index: 1000;
+	--cs-drawer-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	visibility: hidden;
-	transition: visibility 0.3s;
+	transition: visibility 0.35s;
 }
 
 .cs-drawer.is-open {
@@ -932,7 +933,7 @@ html:not(.cs-js) .cs-nav__item--mega:hover > .cs-mega,
 	inset: 0;
 	background: var(--cs-overlay);
 	opacity: 0;
-	transition: opacity 0.3s ease;
+	transition: opacity 0.35s var(--cs-drawer-ease);
 }
 
 .cs-drawer.is-open .cs-drawer__overlay {
@@ -948,7 +949,7 @@ html:not(.cs-js) .cs-nav__item--mega:hover > .cs-mega,
 	overflow: hidden;
 	background: var(--cs-white);
 	transform: translateX(-100%);
-	transition: transform 0.3s ease;
+	transition: transform 0.35s var(--cs-drawer-ease);
 }
 
 .cs-drawer.is-open .cs-drawer__panel {
@@ -968,12 +969,13 @@ html:not(.cs-js) .cs-nav__item--mega:hover > .cs-mega,
 	z-index: 1;
 	visibility: hidden;
 	transform: translateX(100%);
-	transition: transform 0.3s ease, visibility 0.3s;
+	transition: transform 0.35s var(--cs-drawer-ease), visibility 0s 0.35s;
 }
 
 .cs-sub.is-active {
 	visibility: visible;
 	transform: none;
+	transition: transform 0.35s var(--cs-drawer-ease), visibility 0s;
 }
 
 .cs-drawer__head {
