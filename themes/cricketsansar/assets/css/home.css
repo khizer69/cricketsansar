@@ -1478,6 +1478,7 @@
 		"photo .";
 	grid-template-rows: 1fr auto auto 1fr;
 	grid-template-columns: minmax(0, 900fr) minmax(0, 604fr);
+	align-items: center;
 	column-gap: 96px;
 }
 

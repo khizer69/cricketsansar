@@ -418,6 +418,7 @@ textarea:focus {
 	align-items: center;
 	gap: 10px;
 	background: var(--cs-bg);
+	transition: background var(--cs-ease), border-color var(--cs-ease), box-shadow var(--cs-ease);
 }
 
 .cs-search--header {
@@ -445,12 +446,31 @@ textarea:focus {
 	opacity: 1;
 }
 
-.cs-search .cs-search__input:focus {
+.cs-search .cs-search__input:focus,
+.cs-search .cs-search__input:focus-visible {
 	background: transparent;
+	outline: none;
+}
+
+/* Focus: the whole bar lights up (white fill, red edge, soft red glow)
+   instead of an outline on the bare input. Box-shadow, so nothing shifts. */
+.cs-search:hover {
+	border-color: #d4d0de;
 }
 
 .cs-search:focus-within {
-	border-color: var(--cs-ink);
+	background: var(--cs-white);
+	border-color: var(--cs-red);
+	box-shadow: 0 0 0 1px var(--cs-red), 0 0 0 5px var(--cs-red-tint), 0 8px 24px rgba(200, 16, 46, 0.08);
+}
+
+.cs-search:focus-within .cs-search__submit,
+.cs-search:focus-within .cs-search__icon {
+	color: var(--cs-red);
+}
+
+.cs-search .cs-search__input:focus::placeholder {
+	color: #a9a5b8;
 }
 
 .cs-search__input::-webkit-search-cancel-button {
@@ -460,6 +480,12 @@ textarea:focus {
 .cs-search__submit {
 	display: inline-flex;
 	color: var(--cs-ink);
+	transition: color var(--cs-ease), transform var(--cs-ease);
+}
+
+.cs-search__submit:hover {
+	color: var(--cs-red);
+	transform: scale(1.08);
 }
 
 /* Drawer search: pill with the icon first */
@@ -476,6 +502,7 @@ textarea:focus {
 .cs-search__icon {
 	flex-shrink: 0;
 	color: var(--cs-ink);
+	transition: color var(--cs-ease);
 }
 
 /* Actions */
@@ -557,13 +584,14 @@ textarea:focus {
 .cs-nav__link::after {
 	content: "";
 	position: absolute;
-	right: 0;
+	/* A little wider than the text on both sides. */
+	right: -8px;
 	bottom: -1px;
-	left: 0;
+	left: -8px;
 	height: 3px;
 	background: var(--cs-red);
-	opacity: 0;
-	transition: opacity var(--cs-ease);
+	transform: scaleX(0);
+	transition: transform var(--cs-ease);
 }
 
 /* Red text and underline on hover only (no active state). */
@@ -578,7 +606,7 @@ textarea:focus {
 
 .cs-nav__item.is-open > .cs-nav__link::after,
 .cs-nav__link:hover::after {
-	opacity: 1;
+	transform: scaleX(1);
 }
 
 /* Mega menu */
@@ -2577,6 +2605,17 @@ html:not(.cs-js) .cs-nav__item--mega:hover > .cs-mega .cs-mega__inner,
 		display: block;
 	}
 
+	/* A panel fading out must not catch the pointer (that would reopen its
+	   menu) and always sits under the panel coming in. */
+	.cs-nav--fx .cs-mega.is-leaving {
+		z-index: 10;
+		pointer-events: none;
+	}
+
+	.cs-nav--fx .cs-nav__item--mega.is-open > .cs-mega {
+		z-index: 11;
+	}
+
 	.cs-nav--fx .cs-mega .cs-mega__inner,
 	.cs-nav--fx .cs-nav__item--mega.is-open > .cs-mega .cs-mega__inner {
 		opacity: 1;
@@ -2602,8 +2641,6 @@ html:not(.cs-js) .cs-nav__item--mega:hover > .cs-mega .cs-mega__inner,
 
 	/* Red underline grows from the centre; the chevron flips. */
 	.cs-nav--fx .cs-nav__link::after {
-		opacity: 1;
-		transform: scaleX(0);
 		transition: transform 240ms var(--cs-mega-ease);
 	}
 

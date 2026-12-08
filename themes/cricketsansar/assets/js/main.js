@@ -67,6 +67,15 @@
 
 		nav.style.setProperty( '--cs-mega-shift', shift );
 		nav.classList.toggle( 'cs-nav--switch', 0 !== shift );
+		// Fast hovering: only the panel being left now may fade out. Drop
+		// any older ones still on screen so panels never stack up.
+		megaItems.forEach( function ( other ) {
+			var otherPanel = panelOf( other );
+			if ( other !== current && otherPanel.classList.contains( 'is-leaving' ) ) {
+				clearTimeout( otherPanel.csLeave );
+				otherPanel.classList.remove( 'is-leaving' );
+			}
+		} );
 		if ( current ) {
 			leaveMega( current );
 		}

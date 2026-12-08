@@ -122,8 +122,10 @@
 		});
 
 		if (price) {
-			var lo = Number(price.lo.value);
-			var hi = Number(price.hi.value);
+			// The text fields hold the exact amounts (the sliders snap to
+			// steps of 100), so a typed 1,250 stays 1,250.
+			var lo = digits(price.minInput.value, price.min);
+			var hi = digits(price.maxInput.value, price.max);
 			if (lo > price.min) {
 				params.set('min_price', lo);
 			}
@@ -180,10 +182,13 @@
 		}
 
 		if (price) {
-			var lo = fresh.querySelector('[data-cs-price-lo]');
-			var hi = fresh.querySelector('[data-cs-price-hi]');
-			if (lo && hi) {
-				setPrice(Number(lo.value), Number(hi.value));
+			var lo = fresh.querySelector('[data-cs-price-min]');
+			var hi = fresh.querySelector('[data-cs-price-max]');
+			// Skip while the user is typing in a price field: the result of
+			// the previous change must not wipe what they are entering now.
+			var typing = document.activeElement === price.minInput || document.activeElement === price.maxInput;
+			if (lo && hi && !typing) {
+				setPrice(digits(lo.value, price.min), digits(hi.value, price.max));
 			}
 			var picks = fresh.querySelectorAll('.cs-price__pick');
 			form.querySelectorAll('.cs-price__pick').forEach(function (pick, index) {
@@ -299,6 +304,7 @@
 		};
 		price.min = Number(price.lo.min);
 		price.max = Number(price.lo.max);
+		price.applied = [digits(price.minInput.value, price.min), digits(price.maxInput.value, price.max)];
 
 		function onInput(event) {
 			var moving = event.target;
@@ -340,6 +346,11 @@
 			input.addEventListener('change', function () {
 				var lo = clamp(digits(price.minInput.value, price.min));
 				var hi = clamp(digits(price.maxInput.value, price.max));
+				// Nothing changed (e.g. the field was only focused): no reload.
+				if (lo === price.applied[0] && hi === price.applied[1]) {
+					setPrice(lo, hi);
+					return;
+				}
 				if (lo > hi) {
 					var swap = lo;
 					lo = hi;
@@ -358,8 +369,9 @@
 		return isNaN(value) ? fallback : value;
 	}
 
+	// Typed amounts are kept exact, only held inside the available range.
 	function clamp(value) {
-		return Math.min(price.max, Math.max(price.min, Math.round(value / price.step) * price.step));
+		return Math.min(price.max, Math.max(price.min, Math.round(value)));
 	}
 
 	function clearPicks() {
@@ -375,6 +387,7 @@
 
 		price.lo.value = lo;
 		price.hi.value = hi;
+		price.applied = [lo, hi];
 		price.minInput.value = Number(lo).toLocaleString('en-US');
 		price.maxInput.value = Number(hi).toLocaleString('en-US');
 
