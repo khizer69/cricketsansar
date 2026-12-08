@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CS_VERSION', '0.8.6' );
+define( 'CS_VERSION', '0.8.7' );
 
 require_once get_template_directory() . '/inc/home.php';
 require_once get_template_directory() . '/inc/collections.php';
@@ -20,6 +20,7 @@ require_once get_template_directory() . '/inc/search.php';
 require_once get_template_directory() . '/inc/product.php';
 require_once get_template_directory() . '/inc/cart-drawer.php';
 require_once get_template_directory() . '/inc/size-guide.php';
+require_once get_template_directory() . '/inc/about.php';
 
 /**
  * Theme setup.
@@ -86,11 +87,12 @@ function cs_enqueue_assets() {
 	wp_enqueue_style( 'cs-style', get_stylesheet_uri(), array( 'cs-fonts', 'cs-fonts-devanagari' ), CS_VERSION );
 
 	$cs_collections = is_page_template( 'page-templates/template-all-collections.php' );
+	$cs_about       = is_page_template( 'page-templates/template-about.php' );
 	$cs_brand       = taxonomy_exists( 'product_brand' ) && cs_is_brand_page();
 	$cs_catalog     = cs_is_catalog();
 
 	// Parts shared by several pages: product card, Trust Strip and Shop by Brand.
-	if ( is_front_page() || $cs_collections || $cs_brand || $cs_catalog ) {
+	if ( is_front_page() || $cs_collections || $cs_about || $cs_brand || $cs_catalog ) {
 		wp_enqueue_style( 'cs-common', get_theme_file_uri( 'assets/css/common.css' ), array( 'cs-style' ), CS_VERSION );
 	}
 
@@ -100,6 +102,12 @@ function cs_enqueue_assets() {
 
 	if ( $cs_collections ) {
 		wp_enqueue_style( 'cs-collections', get_theme_file_uri( 'assets/css/collections.css' ), array( 'cs-common' ), CS_VERSION );
+	}
+
+	// About: section headings and Fans in CS Gear (home), and the page itself.
+	if ( $cs_about ) {
+		wp_enqueue_style( 'cs-home', get_theme_file_uri( 'assets/css/home.css' ), array( 'cs-common' ), CS_VERSION );
+		wp_enqueue_style( 'cs-about', get_theme_file_uri( 'assets/css/about.css' ), array( 'cs-home' ), CS_VERSION );
 	}
 
 	if ( $cs_brand ) {
@@ -403,6 +411,10 @@ function cs_icon_svgs() {
 		'whatsapp-20' => '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M17.5 10C17.4937 11.135 17.1978 12.2496 16.6402 13.2383C16.0826 14.2269 15.2818 15.0568 14.3137 15.6493C13.3456 16.2419 12.2423 16.5774 11.1082 16.6242C9.97417 16.671 8.84694 16.4274 7.83333 15.9167L3.33333 16.6667L4.16667 12.8333C3.79094 11.0652 4.13299 9.22028 5.11755 7.70436C6.10212 6.18844 7.64856 5.12572 9.41667 4.75C11.1848 4.37428 13.0297 4.71632 14.5456 5.70089C16.0616 6.68545 17.1243 8.23189 17.5 10Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg>',
 		'whatsapp-18' => '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.75 9C15.7444 10.0215 15.478 11.0247 14.9762 11.9144C14.4743 12.8042 13.7536 13.5511 12.8824 14.0844C12.0111 14.6177 11.0181 14.9197 9.99741 14.9618C8.97675 15.0039 7.96224 14.7847 7.05 14.325L3 15L3.75 11.55C3.41185 9.9587 3.71969 8.29825 4.6058 6.93392C5.49191 5.56959 6.8837 4.61315 8.475 4.275C10.0663 3.93685 11.7268 4.24469 13.0911 5.1308C14.4554 6.01691 15.4118 7.4087 15.75 9Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>',
 		'tiktok' => '<svg width="33.2609" height="33.2609" viewBox="0 0 33.2609 33.2609" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M16.6304 0C7.44602 0 0 7.44602 0 16.6304C0 25.8149 7.44602 33.2609 16.6304 33.2609C25.8149 33.2609 33.2609 25.8149 33.2609 16.6304C33.2609 7.44602 25.8149 0 16.6304 0Z" fill="white"/><path d="M19.6 7.8H16.3V20.4C16.3 21.92 15.07 23.15 13.55 23.15C12.03 23.15 10.8 21.92 10.8 20.4C10.8 18.88 12.03 17.65 13.55 17.65C13.84 17.65 14.12 17.7 14.38 17.78V14.38C14.11 14.34 13.83 14.32 13.55 14.32C10.18 14.32 7.45 17.04 7.45 20.4C7.45 23.76 10.18 26.48 13.55 26.48C16.92 26.48 19.6 23.76 19.6 20.4V13.9C20.85 14.8 22.38 15.33 24.05 15.33V12.03C21.6 12.03 19.6 10.13 19.6 7.8Z" fill="#16181F"/></g></svg>',
+		'about-shield' => '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M13 3.25L20.5833 6.5V11.9167C20.5833 16.7917 17.3333 20.5833 13 22.75C8.66667 20.5833 5.41667 16.7917 5.41667 11.9167V6.5L13 3.25Z" stroke-width="1.84167" stroke-linejoin="round" stroke="currentColor"/><path d="M9.75 13L11.9167 15.1667L16.25 10.8333" stroke-width="1.84167" stroke-linecap="round" stroke="currentColor"/></g></svg>',
+		'about-truck' => '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M15.1667 10.8333V7.58333H3.25V17.3333H15.1667M15.1667 10.8333V17.3333M15.1667 10.8333H19.5L22.75 14.0833V17.3333H15.1667" stroke-width="1.84167" stroke-linejoin="round" stroke="currentColor"/><path d="M9.53333 18.9583C9.53333 20.0353 8.66029 20.9083 7.58333 20.9083C6.50638 20.9083 5.63333 20.0353 5.63333 18.9583C5.63333 17.8814 6.50638 17.0083 7.58333 17.0083C8.66029 17.0083 9.53333 17.8814 9.53333 18.9583Z" stroke-width="1.84167" stroke="currentColor"/><path d="M20.3667 18.9583C20.3667 20.0353 19.4936 20.9083 18.4167 20.9083C17.3397 20.9083 16.4667 20.0353 16.4667 18.9583C16.4667 17.8814 17.3397 17.0083 18.4167 17.0083C19.4936 17.0083 20.3667 17.8814 20.3667 18.9583Z" stroke-width="1.84167" stroke="currentColor"/></g></svg>',
+		'about-chat' => '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M13 3.25C11.288 3.2489 9.60587 3.69861 8.12281 4.55391C6.63975 5.4092 5.40804 6.63992 4.55156 8.12229C3.69508 9.60466 3.24402 11.2864 3.24375 12.9984C3.24347 14.7105 3.69399 16.3924 4.55 17.875L3.25 22.75L8.23333 21.45C9.53258 22.1977 10.9867 22.6358 12.4828 22.7302C13.9789 22.8246 15.4766 22.5727 16.8595 21.9942C18.2424 21.4157 19.4733 20.526 20.4565 19.3945C21.4397 18.2629 22.1487 16.9199 22.5285 15.4698C22.9083 14.0196 22.9486 12.5015 22.6463 11.0332C22.344 9.56499 21.7072 8.18622 20.7854 7.00409C19.8637 5.82196 18.6817 4.86829 17.3314 4.2172C15.9812 3.56611 14.499 3.23514 13 3.25Z" stroke-width="1.84167" stroke-linejoin="round" stroke="currentColor"/></g></svg>',
+		'about-swap' => '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M4.33333 13C4.33146 11.2388 4.86619 9.51889 5.86631 8.06924C6.86643 6.61958 8.28447 5.50903 9.93156 4.88549C11.5787 4.26195 13.3766 4.15501 15.086 4.57892C16.7954 5.00282 18.3351 5.93745 19.5 7.25833M21.6667 13C21.6685 14.7612 21.1338 16.4811 20.1337 17.9308C19.1336 19.3804 17.7155 20.491 16.0684 21.1145C14.4213 21.738 12.6234 21.845 10.914 21.4211C9.20458 20.9972 7.6649 20.0625 6.5 18.7417" stroke-width="1.84167" stroke-linecap="round" stroke="currentColor"/><path d="M19.5 3.25V7.58333H15.1667M6.5 22.75V18.4167H10.8333" stroke-width="1.84167" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg>',
 	);
 }
 

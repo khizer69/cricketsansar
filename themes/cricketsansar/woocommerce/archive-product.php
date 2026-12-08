@@ -22,6 +22,10 @@ $cs_state    = cs_catalog_state();
 $cs_total    = (int) $wp_query->found_posts;
 $cs_paged    = max( 1, (int) get_query_var( 'paged' ) );
 $cs_per_page = (int) $wp_query->get( 'posts_per_page' );
+if ( -1 === $cs_per_page ) {
+	// Unlimited (shop page): everything is on one page.
+	$cs_per_page = max( 1, $cs_total );
+}
 $cs_per_page = $cs_per_page > 0 ? $cs_per_page : CS_CATALOG_PER_PAGE;
 $cs_object   = get_queried_object();
 $cs_category = $cs_object instanceof WP_Term && 'product_cat' === $cs_object->taxonomy ? $cs_object : null;

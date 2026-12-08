@@ -747,11 +747,14 @@ function cs_catalog_pre_get_posts( $query ) {
 add_action( 'pre_get_posts', 'cs_catalog_pre_get_posts', 20 );
 
 /**
- * Products per page on the catalog.
+ * Products per page on the catalog. The main shop page lists every product.
  *
  * @return int
  */
 function cs_catalog_per_page() {
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		return -1;
+	}
 	return CS_CATALOG_PER_PAGE;
 }
 add_filter( 'loop_shop_per_page', 'cs_catalog_per_page', 20 );
