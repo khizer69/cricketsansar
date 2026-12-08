@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CS_VERSION', '0.8.4' );
+define( 'CS_VERSION', '0.8.5' );
 
 require_once get_template_directory() . '/inc/home.php';
 require_once get_template_directory() . '/inc/collections.php';
