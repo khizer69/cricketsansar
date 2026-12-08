@@ -2457,12 +2457,10 @@
 	background: var(--cs-white);
 	border: 1px solid var(--cs-line);
 	border-radius: var(--cs-radius);
-	transition: border-color var(--cs-ease);
 }
 
 .cs-stories__item:hover {
 	color: var(--cs-ink);
-	border-color: var(--cs-ink);
 }
 
 /* The photo fills the thumb without adding to the card height, so the three
@@ -2618,10 +2616,6 @@
 		padding-block: 14px;
 		border-width: 0 0 1px;
 		border-radius: 0;
-	}
-
-	.cs-stories__item:hover {
-		border-color: var(--cs-line);
 	}
 
 	.cs-stories__thumb {
