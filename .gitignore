@@ -13,6 +13,9 @@
 /uploads/wc-logs/
 /uploads/woocommerce_uploads/
 
+# Contact Form 7 temporary attachment folder
+/uploads/wpcf7_uploads/
+
 # Logs, dumps and secrets
 *.log
 *.sql
