@@ -202,29 +202,6 @@
 	transform: translateX(3px);
 }
 
-/* WhatsApp: the dark card. */
-.cs-channel--accent {
-	background: var(--cs-ink);
-}
-
-.cs-channel--accent .cs-channel__icon {
-	color: var(--cs-white);
-	background: #25d366;
-}
-
-.cs-channel--accent .cs-channel__text {
-	color: #bfbdd1;
-}
-
-.cs-channel--accent .cs-channel__value {
-	color: var(--cs-white);
-}
-
-.cs-channel--accent .cs-channel__link,
-.cs-channel--accent .cs-channel__link:hover {
-	color: #25d366;
-}
-
 /* ==========================================================================
    Form and sidebar
    ========================================================================== */

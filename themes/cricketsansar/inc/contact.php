@@ -151,7 +151,6 @@ function cs_contact_content() {
 					'note'   => __( 'Fastest · 9am – 8pm', 'cricketsansar' ),
 					'link'   => __( 'Chat Now', 'cricketsansar' ),
 					'url'    => cs_contact_whatsapp_url(),
-					'accent' => true,
 				),
 				array(
 					'icon'  => 'contact-phone',

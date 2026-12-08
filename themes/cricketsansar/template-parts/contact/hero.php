@@ -33,7 +33,7 @@ $cs_hero = $args['hero'];
 		<ul class="cs-channels">
 			<?php foreach ( $args['channels'] as $cs_channel ) : ?>
 				<?php $cs_external = 0 === strpos( $cs_channel['url'], 'http' ); ?>
-				<li class="cs-channel<?php echo empty( $cs_channel['accent'] ) ? '' : ' cs-channel--accent'; ?>">
+				<li class="cs-channel">
 					<span class="cs-channel__icon"><?php cs_icon( $cs_channel['icon'] ); ?></span>
 					<span class="cs-channel__text">
 						<span class="cs-channel__label"><?php echo esc_html( $cs_channel['label'] ); ?></span>
