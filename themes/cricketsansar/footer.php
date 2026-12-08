@@ -56,13 +56,7 @@ $cs_columns = array(
 		<div class="cs-footer__payments">
 			<div class="cs-footer__pay">
 				<p class="cs-footer__label"><?php esc_html_e( 'We accept', 'cricketsansar' ); ?></p>
-				<ul class="cs-footer__pay-list">
-					<li class="cs-pay cs-pay--esewa"><img src="<?php echo esc_url( cs_img( 'pay-esewa.png' ) ); ?>" alt="<?php esc_attr_e( 'eSewa', 'cricketsansar' ); ?>" loading="lazy" decoding="async"></li>
-					<li class="cs-pay cs-pay--khalti"><img src="<?php echo esc_url( cs_img( 'pay-khalti.png' ) ); ?>" alt="<?php esc_attr_e( 'Khalti', 'cricketsansar' ); ?>" loading="lazy" decoding="async"></li>
-					<li class="cs-pay cs-pay--visa"><?php cs_icon( 'visa' ); ?><span class="screen-reader-text"><?php esc_html_e( 'VISA', 'cricketsansar' ); ?></span></li>
-					<li class="cs-pay cs-pay--mastercard"><span class="cs-pay__clip"><?php cs_icon( 'mastercard' ); ?></span><span class="screen-reader-text"><?php esc_html_e( 'Mastercard', 'cricketsansar' ); ?></span></li>
-					<li class="cs-pay cs-pay--cod"><?php cs_icon( 'cash' ); ?><?php esc_html_e( 'Cash on Delivery', 'cricketsansar' ); ?></li>
-				</ul>
+				<?php cs_payment_logos( 'cs-footer__pay-list' ); ?>
 			</div>
 
 			<div class="cs-footer__app" id="cs-app">

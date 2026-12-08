@@ -22,6 +22,7 @@ require_once get_template_directory() . '/inc/cart-drawer.php';
 require_once get_template_directory() . '/inc/size-guide.php';
 require_once get_template_directory() . '/inc/about.php';
 require_once get_template_directory() . '/inc/contact.php';
+require_once get_template_directory() . '/inc/checkout.php';
 
 /**
  * Theme setup.
