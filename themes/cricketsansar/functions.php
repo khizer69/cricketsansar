@@ -1450,6 +1450,7 @@ function cs_footer_default_links( $location ) {
 		case 'footer_company':
 			$links = array(
 				array( __( 'About', 'cricketsansar' ), cs_page_url( 'about' ) ),
+				array( __( 'All Stories', 'cricketsansar' ), function_exists( 'cs_news_page' ) && cs_news_page() ? get_permalink( cs_news_page() ) : cs_page_url( 'news' ) ),
 				array( 'cricketsansar.com', 'https://cricketsansar.com/' ),
 				array( __( 'Prediction League', 'cricketsansar' ), 'https://cricketsansar.com/' ),
 				array( __( 'Download the app', 'cricketsansar' ), '#cs-app' ),
