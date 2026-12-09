@@ -67,9 +67,9 @@
 
 .cs-cintro__top {
 	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 48px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
 }
 
 .cs-cintro__titles {
@@ -112,8 +112,8 @@
 
 .cs-cintro__side {
 	display: flex;
-	flex: 0 0 520px;
 	flex-direction: column;
+	max-width: 640px;
 	gap: 24px;
 }
 
@@ -145,71 +145,6 @@
 	font-size: 14px;
 	font-weight: 500;
 	color: rgba(255, 255, 255, 0.78);
-}
-
-/* Jump to chips */
-.cs-cintro__jump {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-
-.cs-cintro__jump-label {
-	flex-shrink: 0;
-	font-size: 14px;
-	font-weight: 600;
-	line-height: normal;
-	text-transform: capitalize;
-}
-
-.cs-cintro__chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-}
-
-.cs-cintro__chip {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding: 6px 16px 6px 6px;
-	line-height: normal;
-	color: var(--cs-ink);
-	white-space: nowrap;
-	background: var(--cs-white);
-	border-radius: var(--cs-radius-pill);
-	transition: background var(--cs-ease);
-}
-
-.cs-cintro__chip:hover {
-	color: var(--cs-ink);
-	background: var(--cs-red-tint);
-}
-
-.cs-cintro__avatar {
-	flex-shrink: 0;
-	width: 32px;
-	height: 32px;
-	overflow: hidden;
-	background: #efeff1;
-	border-radius: 50%;
-}
-
-.cs-cintro__avatar img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-.cs-cintro__chip-name {
-	font-size: 14px;
-	font-weight: 600;
-}
-
-.cs-cintro__chip-count {
-	font-size: 13px;
-	font-weight: 500;
-	color: var(--cs-muted);
 }
 
 /* ==========================================================================
@@ -364,27 +299,12 @@
    Responsive
    ========================================================================== */
 @media (max-width: 1280px) {
-	.cs-cintro__side {
-		flex-basis: 420px;
-	}
-
 	.cs-dir__name {
 		font-size: 24px;
 	}
 }
 
 @media (max-width: 1024px) {
-	.cs-cintro__top {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 24px;
-	}
-
-	.cs-cintro__side {
-		flex-basis: auto;
-		max-width: 600px;
-	}
-
 	.cs-dir {
 		padding-block: 56px 80px;
 	}
@@ -469,42 +389,6 @@
 	.cs-cintro__stats span {
 		font-size: 12px;
 		color: rgba(255, 255, 255, 0.75);
-	}
-
-	/* Chips scroll sideways and run off the right edge. */
-	.cs-cintro__jump-label {
-		display: none;
-	}
-
-	.cs-cintro__jump {
-		margin-right: calc(-1 * var(--cs-gutter));
-	}
-
-	.cs-cintro__chips {
-		flex-wrap: nowrap;
-		gap: 8px;
-		padding-right: var(--cs-gutter);
-		overflow-x: auto;
-		scrollbar-width: none;
-	}
-
-	.cs-cintro__chips::-webkit-scrollbar {
-		display: none;
-	}
-
-	.cs-cintro__chip {
-		gap: 8px;
-		padding: 4px 12px 4px 4px;
-	}
-
-	.cs-cintro__avatar {
-		width: 28px;
-		height: 28px;
-	}
-
-	.cs-cintro__chip-name,
-	.cs-cintro__chip-count {
-		font-size: 12px;
 	}
 
 	/* Directory */
@@ -593,73 +477,5 @@
 
 	.cs-dir__btn {
 		display: none;
-	}
-}
-
-/* ==========================================================================
-   Collection tabs (the "Jump to" chips filter the directory)
-   ========================================================================== */
-/* No photo in the "All" chip: same height as the others (32px photo + padding). */
-.cs-cintro__chip--all {
-	justify-content: center;
-	min-height: 44px;
-	padding-left: 16px;
-}
-
-.cs-cintro__chips {
-	align-items: center;
-}
-
-.cs-cintro__chip.is-active,
-.cs-cintro__chip.is-active:hover {
-	color: var(--cs-white);
-	background: var(--cs-red);
-}
-
-.cs-cintro__chip.is-active .cs-cintro__chip-count {
-	color: rgba(255, 255, 255, 0.8);
-}
-
-/* Room for the sticky header when the page scrolls to the directory. */
-.cs-dir {
-	scroll-margin-top: 130px;
-}
-
-.cs-dir__card[hidden] {
-	display: none;
-}
-
-.cs-dir.is-filtered .cs-dir__card {
-	animation: cs-dir-in 0.3s ease;
-}
-
-@keyframes cs-dir-in {
-	from {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-
-	to {
-		opacity: 1;
-		transform: none;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.cs-dir.is-filtered .cs-dir__card {
-		animation: none;
-	}
-}
-
-@media (max-width: 1024px) {
-	.cs-dir {
-		scroll-margin-top: 150px;
-	}
-}
-
-@media (max-width: 640px) {
-	.cs-cintro__chip--all {
-		min-height: 36px;
-		padding-left: 12px;
 	}
 }

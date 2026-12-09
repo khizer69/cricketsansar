@@ -89,35 +89,5 @@ if ( $cs_categories ) {
 			</div>
 		</div>
 
-		<?php if ( $cs_categories ) : ?>
-			<div class="cs-cintro__jump">
-				<p class="cs-cintro__jump-label"><?php esc_html_e( 'Jump to', 'cricketsansar' ); ?></p>
-				<?php // The chips work as tabs that filter the directory below (see main.js). ?>
-				<ul class="cs-cintro__chips" data-cs-tabs="cs-dir">
-					<li>
-						<a class="cs-cintro__chip cs-cintro__chip--all is-active" href="#cs-dir" data-cs-tab="all" aria-current="true">
-							<span class="cs-cintro__chip-name"><?php esc_html_e( 'All', 'cricketsansar' ); ?></span>
-							<span class="cs-cintro__chip-count"><?php echo esc_html( number_format_i18n( count( $cs_categories ) ) ); ?></span>
-						</a>
-					</li>
-					<?php foreach ( $cs_categories as $cs_term ) : ?>
-						<?php $cs_thumb = (int) get_term_meta( $cs_term->term_id, 'thumbnail_id', true ); ?>
-						<li>
-							<a class="cs-cintro__chip" href="#cs-col-<?php echo esc_attr( $cs_term->slug ); ?>" data-cs-tab="<?php echo esc_attr( $cs_term->slug ); ?>">
-								<span class="cs-cintro__avatar">
-									<?php
-									if ( $cs_thumb ) {
-										echo wp_get_attachment_image( $cs_thumb, 'thumbnail', false, array( 'alt' => '' ) );
-									}
-									?>
-								</span>
-								<span class="cs-cintro__chip-name"><?php echo esc_html( $cs_term->name ); ?></span>
-								<span class="cs-cintro__chip-count"><?php echo esc_html( number_format_i18n( cs_collections_count( $cs_term ) ) ); ?></span>
-							</a>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-		<?php endif; ?>
 	</div>
 </section>

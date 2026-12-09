@@ -95,15 +95,13 @@ function cs_catalog_groups() {
 		$labels[ $taxonomy ] = 'product_brand' === $taxonomy ? __( 'Brand', 'cricketsansar' ) : wc_attribute_label( $taxonomy );
 	}
 
-	$order  = array( 'pa_bat-type', 'product_brand', 'pa_size', 'price', 'availability', 'pa_weight', 'pa_grains' );
-	$open   = array( 'product_brand', 'pa_size', 'price', 'availability' );
+	$order  = array( 'pa_bat-type', 'product_brand', 'pa_size', 'price', 'pa_weight', 'pa_grains' );
+	$open   = array( 'product_brand', 'pa_size', 'price' );
 	$groups = array();
 
 	foreach ( $order as $key ) {
 		if ( 'price' === $key ) {
 			$groups[] = array( 'key' => 'price', 'type' => 'price', 'label' => __( 'Price', 'cricketsansar' ) );
-		} elseif ( 'availability' === $key ) {
-			$groups[] = array( 'key' => 'availability', 'type' => 'stock', 'label' => __( 'Availability', 'cricketsansar' ) );
 		} elseif ( isset( $labels[ $key ] ) ) {
 			$type     = 'product_brand' === $key ? 'brand' : ( 'pa_size' === $key ? 'pills' : 'checks' );
 			$groups[] = array( 'key' => $key, 'type' => $type, 'label' => $labels[ $key ] );
