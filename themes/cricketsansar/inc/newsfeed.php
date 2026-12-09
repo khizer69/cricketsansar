@@ -31,7 +31,8 @@ function cs_news_settings() {
 			'enabled'    => (bool) get_theme_mod( 'cs_news_enabled', true ),
 			'api'        => untrailingslashit( get_theme_mod( 'cs_news_api', 'https://wordpress-api.cricketsansar.com' ) ),
 			'story'      => get_theme_mod( 'cs_news_story_url', 'https://cricketsansar.com/cricket-news/{slug}' ),
-			'all'        => get_theme_mod( 'cs_news_all_url', 'https://cricketsansar.com/cricket-news' ),
+			// "View All Stories": the store's News page when there is one.
+			'all'        => get_theme_mod( 'cs_news_all_url', '' ) ? get_theme_mod( 'cs_news_all_url' ) : cs_page_url( 'news', 'https://cricketsansar.com/cricket-news' ),
 			'categories' => get_theme_mod( 'cs_news_categories', '' ),
 		)
 	);
@@ -141,7 +142,9 @@ function cs_news_item( $post, $settings ) {
 	// Public address on cricketsansar.com; the API reports its own domain.
 	$url = $settings['story'] ? str_replace( '{slug}', rawurlencode( $post['slug'] ), $settings['story'] ) : ( isset( $post['link'] ) ? $post['link'] : '' );
 
+	// Photo for cards (large) and a smaller one for list thumbnails.
 	$image = '';
+	$thumb = '';
 	if ( ! empty( $post['_embedded']['wp:featuredmedia'][0] ) ) {
 		$media = $post['_embedded']['wp:featuredmedia'][0];
 		$sizes = isset( $media['media_details']['sizes'] ) ? $media['media_details']['sizes'] : array();
@@ -154,6 +157,18 @@ function cs_news_item( $post, $settings ) {
 		if ( ! $image && ! empty( $media['source_url'] ) ) {
 			$image = $media['source_url'];
 		}
+		foreach ( array( 'medium_large', 'medium', 'large' ) as $size ) {
+			if ( ! empty( $sizes[ $size ]['source_url'] ) ) {
+				$thumb = $sizes[ $size ]['source_url'];
+				break;
+			}
+		}
+	}
+
+	// Reading time from the text, when the request asked for it.
+	$minutes = 0;
+	if ( ! empty( $post['content']['rendered'] ) ) {
+		$minutes = max( 1, (int) round( str_word_count( wp_strip_all_tags( $post['content']['rendered'] ) ) / 220 ) );
 	}
 
 	// First category, skipping WordPress's default "Uncategorized".
@@ -173,6 +188,10 @@ function cs_news_item( $post, $settings ) {
 		'category'  => $category,
 		'excerpt'   => wp_trim_words( $decode( isset( $post['excerpt']['rendered'] ) ? $post['excerpt']['rendered'] : '' ), 18 ),
 		'image_url' => esc_url_raw( $image ),
+		'thumb_url' => esc_url_raw( $thumb ? $thumb : $image ),
+		'date'      => ! empty( $post['date'] ) ? strtotime( $post['date'] ) : 0,
+		'minutes'   => $minutes,
+		'author'    => ! empty( $post['_embedded']['author'][0]['name'] ) ? $decode( $post['_embedded']['author'][0]['name'] ) : '',
 	);
 }
 
@@ -195,7 +214,7 @@ function cs_news_register_customizer( $wp_customize ) {
 		'cs_news_enabled'    => array( __( 'Show stories from the news site (off: this site’s own posts)', 'cricketsansar' ), 'checkbox', true, 'rest_sanitize_boolean' ),
 		'cs_news_api'        => array( __( 'News site WordPress address', 'cricketsansar' ), 'url', 'https://wordpress-api.cricketsansar.com', 'esc_url_raw' ),
 		'cs_news_story_url'  => array( __( 'Story link ({slug} is replaced with the story)', 'cricketsansar' ), 'text', 'https://cricketsansar.com/cricket-news/{slug}', 'sanitize_text_field' ),
-		'cs_news_all_url'    => array( __( '"View All Stories" link', 'cricketsansar' ), 'url', 'https://cricketsansar.com/cricket-news', 'esc_url_raw' ),
+		'cs_news_all_url'    => array( __( '"View All Stories" link (empty: the News page)', 'cricketsansar' ), 'url', '', 'esc_url_raw' ),
 		'cs_news_categories' => array( __( 'Only these category IDs (comma separated, empty for all)', 'cricketsansar' ), 'text', '', 'sanitize_text_field' ),
 	);
 

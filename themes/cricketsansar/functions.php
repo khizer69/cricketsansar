@@ -26,6 +26,7 @@ require_once get_template_directory() . '/inc/checkout.php';
 require_once get_template_directory() . '/inc/blog.php';
 require_once get_template_directory() . '/inc/account.php';
 require_once get_template_directory() . '/inc/newsfeed.php';
+require_once get_template_directory() . '/inc/newspage.php';
 
 /**
  * Theme setup.

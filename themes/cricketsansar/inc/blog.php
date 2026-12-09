@@ -62,13 +62,15 @@ function cs_story_initials( $name ) {
 }
 
 /**
- * URL of all stories: the posts page (Settings > Reading), or '' when none is
- * set, so the story page does not send readers to another site.
+ * URL of all stories: the posts page (Settings > Reading), else the News page,
+ * or '' when there is neither, so the story page never sends readers to
+ * another site.
  *
  * @return string
  */
 function cs_stories_url() {
-	return function_exists( 'cs_posts_page_url' ) ? cs_posts_page_url() : '';
+	$posts = function_exists( 'cs_posts_page_url' ) ? cs_posts_page_url() : '';
+	return $posts ? $posts : cs_page_url( 'news', '' );
 }
 
 /**
