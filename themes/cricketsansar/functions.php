@@ -1538,8 +1538,8 @@ function cs_app_links() {
 	return apply_filters(
 		'cs_app_links',
 		array(
-			'app-store'   => array( __( 'Download on the App Store', 'cricketsansar' ), '#' ),
-			'google-play' => array( __( 'Get it on Google Play', 'cricketsansar' ), '#' ),
+			'app-store'   => array( __( 'Download on the App Store', 'cricketsansar' ), 'https://apps.apple.com/pk/app/cricket-sansar/id6783618406' ),
+			'google-play' => array( __( 'Get it on Google Play', 'cricketsansar' ), 'https://play.google.com/store/apps/details?id=com.cricketsansar' ),
 		)
 	);
 }

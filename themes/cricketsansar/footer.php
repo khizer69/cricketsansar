@@ -64,7 +64,7 @@ $cs_columns = array(
 				<ul class="cs-footer__badges">
 					<?php foreach ( cs_app_links() as $cs_icon_name => $cs_app ) : ?>
 						<li>
-							<a class="cs-footer__badge" href="<?php echo esc_url( $cs_app[1] ); ?>">
+							<a class="cs-footer__badge" href="<?php echo esc_url( $cs_app[1] ); ?>" target="_blank" rel="noopener">
 								<?php cs_icon( $cs_icon_name ); ?>
 								<span class="screen-reader-text"><?php echo esc_html( $cs_app[0] ); ?></span>
 							</a>
