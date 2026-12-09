@@ -63,7 +63,7 @@ while ( have_posts() ) :
 			</div>
 
 			<?php if ( $cs_categories ) : ?>
-				<ul class="cs-ntabs" aria-label="<?php esc_attr_e( 'Categories', 'cricketsansar' ); ?>">
+				<ul class="cs-ntabs" data-cs-news-tabs aria-label="<?php esc_attr_e( 'Categories', 'cricketsansar' ); ?>">
 					<li>
 						<a class="cs-ntab<?php echo $cs_filters['category'] ? '' : ' is-active'; ?>" href="<?php echo esc_url( cs_news_url( array( 'category' => '', 'shown' => CS_NEWS_FIRST ) ) ); ?>"<?php echo $cs_filters['category'] ? '' : ' aria-current="page"'; ?>>
 							<span class="cs-desktop-only"><?php esc_html_e( 'All stories', 'cricketsansar' ); ?></span>
@@ -85,6 +85,8 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+	<?php // Everything below the masthead: swapped in place by news.js when filters change. ?>
+	<div class="cs-nresults" data-cs-news-results>
 	<?php if ( is_wp_error( $cs_result ) || ! $cs_featured ) : ?>
 		<section class="cs-nempty">
 			<div class="cs-container">
@@ -278,6 +280,7 @@ while ( have_posts() ) :
 		</section>
 
 	<?php endif; ?>
+	</div>
 
 	<?php
 	get_template_part( 'template-parts/common/trust-strip' );

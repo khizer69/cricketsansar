@@ -29,7 +29,7 @@ function cs_is_news_page() {
 /**
  * GET request to the news site's REST API, cached.
  *
- * Answers are kept for a day but count as fresh for $ttl. A stale answer is
+ * Answers are kept for a week but count as fresh for $ttl. A stale answer is
  * still returned straight away and a background refresh is scheduled, so only
  * a request that was never made before waits for the news site.
  *
@@ -87,7 +87,7 @@ function cs_news_api_fetch( $path, $args, $ttl = 0 ) { // phpcs:ignore Generic.C
 		'total' => (int) wp_remote_retrieve_header( $response, 'x-wp-total' ),
 		'time'  => time(),
 	);
-	set_transient( $key, $result, DAY_IN_SECONDS );
+	set_transient( $key, $result, WEEK_IN_SECONDS );
 	return $result;
 }
 add_action( 'cs_news_api_refresh', 'cs_news_api_fetch', 10, 3 );
@@ -147,12 +147,13 @@ function cs_news_filters() {
 }
 
 /**
- * Stories for the filters.
+ * API query for the filters. Shared by the page and the background warm-up,
+ * so both hit the same cached answers.
  *
  * @param array $filters From cs_news_filters().
- * @return array{items: array, total: int}|WP_Error
+ * @return array
  */
-function cs_news_stories( $filters ) {
+function cs_news_story_args( $filters ) {
 	$args = array(
 		'per_page' => $filters['shown'],
 		'order'    => 'oldest' === $filters['sort'] ? 'asc' : 'desc',
@@ -171,7 +172,54 @@ function cs_news_stories( $filters ) {
 		$args['search'] = $filters['q'];
 	}
 
-	$result = cs_news_api( 'posts', $args );
+	return $args;
+}
+
+/**
+ * Background warm-up: fetch the first page of every category tab (and "All")
+ * when its stored copy is missing or older than 15 minutes, so clicking a tab
+ * is served from the store's copy instead of waiting for the news site.
+ * Runs through WP-Cron, scheduled at most every 10 minutes by a page view.
+ */
+function cs_news_warm() {
+	$base  = array(
+		'category' => '',
+		'q'        => '',
+		'sort'     => 'newest',
+		'shown'    => CS_NEWS_FIRST,
+	);
+	$slugs = array_merge( array( '' ), wp_list_pluck( cs_news_categories(), 'slug' ) );
+
+	foreach ( $slugs as $slug ) {
+		$args   = cs_news_story_args( array_merge( $base, array( 'category' => $slug ) ) );
+		$url    = add_query_arg( $args, cs_news_settings()['api'] . '/wp-json/wp/v2/posts' );
+		$cached = get_transient( 'cs_news_' . md5( $url ) );
+		if ( ! is_array( $cached ) || time() - (int) $cached['time'] > 15 * MINUTE_IN_SECONDS ) {
+			cs_news_api_fetch( 'posts', $args );
+		}
+	}
+}
+add_action( 'cs_news_warm', 'cs_news_warm' );
+
+/**
+ * Schedule the warm-up from a News page view, at most every 10 minutes.
+ */
+function cs_news_schedule_warm() {
+	if ( get_transient( 'cs_news_warm_lock' ) || wp_next_scheduled( 'cs_news_warm' ) ) {
+		return;
+	}
+	set_transient( 'cs_news_warm_lock', 1, 10 * MINUTE_IN_SECONDS );
+	wp_schedule_single_event( time(), 'cs_news_warm' );
+}
+
+/**
+ * Stories for the filters.
+ *
+ * @param array $filters From cs_news_filters().
+ * @return array{items: array, total: int}|WP_Error
+ */
+function cs_news_stories( $filters ) {
+	$result = cs_news_api( 'posts', cs_news_story_args( $filters ) );
 	if ( is_wp_error( $result ) ) {
 		return $result;
 	}
@@ -376,6 +424,8 @@ function cs_news_page_assets() {
 	wp_enqueue_style( 'cs-common', get_theme_file_uri( 'assets/css/common.css' ), array( 'cs-style' ), CS_VERSION );
 	wp_enqueue_style( 'cs-news', get_theme_file_uri( 'assets/css/news.css' ), array( 'cs-common' ), CS_VERSION );
 	wp_enqueue_script( 'cs-news', get_theme_file_uri( 'assets/js/news.js' ), array(), CS_VERSION, true );
+
+	cs_news_schedule_warm();
 }
 add_action( 'wp_enqueue_scripts', 'cs_news_page_assets', 30 );
 
