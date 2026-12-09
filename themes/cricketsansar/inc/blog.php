@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return bool
  */
 function cs_is_story() {
-	return is_singular( 'post' );
+	return is_singular( 'post' ) || ( function_exists( 'cs_news_story_slug' ) && cs_news_story_slug() );
 }
 
 /**
@@ -77,11 +77,14 @@ function cs_stories_url() {
  * Story content with ids on its H2 headings, and those headings for
  * "In this story".
  *
+ * @param string|null $html Ready HTML (a news site story), or null for the current post.
  * @return array{html: string, toc: array<int, array{id: string, title: string}>}
  */
-function cs_story_content() {
-	$html = apply_filters( 'the_content', get_the_content() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
-	$html = str_replace( ']]>', ']]&gt;', $html );
+function cs_story_content( $html = null ) {
+	if ( null === $html ) {
+		$html = apply_filters( 'the_content', get_the_content() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
+		$html = str_replace( ']]>', ']]&gt;', $html );
+	}
 	$toc  = array();
 	$used = array();
 
@@ -125,11 +128,13 @@ function cs_story_content() {
 /**
  * Share links for a story.
  *
+ * @param string $url   Story URL (default: the current post).
+ * @param string $title Story title (default: the current post).
  * @return array<string, array{0: string, 1: string, 2: string}> Key => label, URL, icon.
  */
-function cs_story_share_links() {
-	$url   = rawurlencode( get_permalink() );
-	$title = rawurlencode( wp_strip_all_tags( get_the_title() ) );
+function cs_story_share_links( $url = '', $title = '' ) {
+	$url   = rawurlencode( $url ? $url : get_permalink() );
+	$title = rawurlencode( wp_strip_all_tags( $title ? $title : get_the_title() ) );
 
 	return array(
 		'x'        => array( __( 'Share on X', 'cricketsansar' ), 'https://twitter.com/intent/tweet?url=' . $url . '&text=' . $title, 'share-x' ),
@@ -140,9 +145,12 @@ function cs_story_share_links() {
 
 /**
  * Print the share buttons (X, Facebook, WhatsApp, copy link).
+ *
+ * @param string $url   Story URL (default: the current post).
+ * @param string $title Story title (default: the current post).
  */
-function cs_story_share_buttons() {
-	foreach ( cs_story_share_links() as $cs_key => $cs_share ) {
+function cs_story_share_buttons( $url = '', $title = '' ) {
+	foreach ( cs_story_share_links( $url, $title ) as $cs_key => $cs_share ) {
 		printf(
 			'<a class="cs-share__btn cs-share__btn--%1$s" href="%2$s" target="_blank" rel="noopener" aria-label="%3$s">%4$s</a>',
 			esc_attr( $cs_key ),
@@ -153,7 +161,7 @@ function cs_story_share_buttons() {
 	}
 	printf(
 		'<button class="cs-share__btn" type="button" data-cs-copy-link="%1$s" aria-label="%2$s" data-cs-copied="%3$s">%4$s</button>',
-		esc_url( get_permalink() ),
+		esc_url( $url ? $url : get_permalink() ),
 		esc_attr__( 'Copy link', 'cricketsansar' ),
 		esc_attr__( 'Link copied', 'cricketsansar' ),
 		cs_get_icon( 'share-link' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme SVG.
@@ -168,11 +176,14 @@ function cs_story_share_buttons() {
  * "Shop the story" for a story: heading, products, button.
  * Products are picked per story; without a pick, featured products are shown.
  *
- * @param int $post_id Post ID.
+ * @param int $post_id Post ID; 0 for a news site story (featured products).
  * @return array{heading: string, products: WC_Product[], label: string, url: string}
  */
 function cs_story_shop( $post_id ) {
 	$get = function ( $key ) use ( $post_id ) {
+		if ( ! $post_id ) {
+			return '';
+		}
 		return function_exists( 'get_field' ) ? get_field( $key, $post_id ) : get_post_meta( $post_id, $key, true );
 	};
 

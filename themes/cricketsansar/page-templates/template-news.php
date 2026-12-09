@@ -27,6 +27,8 @@ $cs_list       = array_slice( $cs_items, 6 );
 $cs_shown      = ( $cs_featured ? 1 : 0 ) + count( $cs_cards ) + count( $cs_list );
 $cs_site       = 'https://cricketsansar.com/cricket-news';
 $cs_ext        = ' target="_blank" rel="noopener"';
+// Stories open on this site, or in a new tab on the news site.
+$cs_story_ext  = cs_news_settings()['local'] ? '' : $cs_ext;
 $cs_searching  = '' !== $cs_filters['q'];
 
 while ( have_posts() ) :
@@ -117,7 +119,7 @@ while ( have_posts() ) :
 
 		<section class="cs-nfeat">
 			<div class="cs-container cs-nfeat__inner">
-				<a class="cs-nfeat__media" href="<?php echo esc_url( $cs_featured['url'] ); ?>"<?php echo $cs_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> tabindex="-1" aria-hidden="true">
+				<a class="cs-nfeat__media" href="<?php echo esc_url( $cs_featured['url'] ); ?>"<?php echo $cs_story_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> tabindex="-1" aria-hidden="true">
 					<?php cs_news_image( $cs_featured ); ?>
 				</a>
 				<div class="cs-nfeat__text">
@@ -125,7 +127,7 @@ while ( have_posts() ) :
 						<span class="cs-ntag cs-ntag--solid"><?php echo $cs_searching ? esc_html__( 'Top result', 'cricketsansar' ) : esc_html__( 'Featured', 'cricketsansar' ); ?></span>
 						<?php cs_news_meta( $cs_featured ); ?>
 					</div>
-					<h2 class="cs-nfeat__title"><a href="<?php echo esc_url( $cs_featured['url'] ); ?>"<?php echo $cs_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $cs_featured['title'] ); ?></a></h2>
+					<h2 class="cs-nfeat__title"><a href="<?php echo esc_url( $cs_featured['url'] ); ?>"<?php echo $cs_story_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $cs_featured['title'] ); ?></a></h2>
 					<?php if ( $cs_featured['excerpt'] ) : ?>
 						<p class="cs-nfeat__excerpt"><?php echo esc_html( $cs_featured['excerpt'] ); ?></p>
 					<?php endif; ?>
@@ -138,7 +140,7 @@ while ( have_posts() ) :
 							</span>
 						</div>
 					<?php endif; ?>
-					<a class="cs-btn cs-news-btn cs-news-btn--dark" href="<?php echo esc_url( $cs_featured['url'] ); ?>"<?php echo $cs_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<a class="cs-btn cs-news-btn cs-news-btn--dark" href="<?php echo esc_url( $cs_featured['url'] ); ?>"<?php echo $cs_story_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<?php esc_html_e( 'Read The Full Story', 'cricketsansar' ); ?>
 						<?php cs_icon( 'arrow-right-18' ); ?>
 					</a>
@@ -173,7 +175,7 @@ while ( have_posts() ) :
 					<ul class="cs-ngrid">
 						<?php foreach ( $cs_cards as $cs_i => $cs_story ) : ?>
 							<li>
-								<a class="cs-ncard" href="<?php echo esc_url( $cs_story['url'] ); ?>"<?php echo $cs_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+								<a class="cs-ncard" href="<?php echo esc_url( $cs_story['url'] ); ?>"<?php echo $cs_story_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 									<span class="cs-ncard__media">
 										<?php cs_news_image( $cs_story, 'image_url', $cs_i + 1 ); ?>
 										<?php if ( $cs_story['category'] ) : ?>
@@ -207,7 +209,7 @@ while ( have_posts() ) :
 						<ul class="cs-nlist" data-cs-news-list>
 							<?php foreach ( $cs_list as $cs_i => $cs_story ) : ?>
 								<li>
-									<a class="cs-nrow" href="<?php echo esc_url( $cs_story['url'] ); ?>"<?php echo $cs_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+									<a class="cs-nrow" href="<?php echo esc_url( $cs_story['url'] ); ?>"<?php echo $cs_story_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 										<span class="cs-nrow__media"><?php cs_news_image( $cs_story, 'thumb_url', $cs_i ); ?></span>
 										<span class="cs-nrow__text">
 											<span class="cs-nrow__top">
@@ -254,7 +256,7 @@ while ( have_posts() ) :
 							<ol class="cs-ntop__list">
 								<?php foreach ( $cs_top as $cs_i => $cs_story ) : ?>
 									<li>
-										<a href="<?php echo esc_url( $cs_story['url'] ); ?>"<?php echo $cs_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+										<a href="<?php echo esc_url( $cs_story['url'] ); ?>"<?php echo $cs_story_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 											<span class="cs-ntop__num"><?php echo esc_html( sprintf( '%02d', $cs_i + 1 ) ); ?></span>
 											<span class="cs-ntop__name"><?php echo esc_html( $cs_story['title'] ); ?></span>
 										</a>

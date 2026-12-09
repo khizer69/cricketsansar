@@ -31,6 +31,8 @@ function cs_news_settings() {
 			'enabled'    => (bool) get_theme_mod( 'cs_news_enabled', true ),
 			'api'        => untrailingslashit( get_theme_mod( 'cs_news_api', 'https://wordpress-api.cricketsansar.com' ) ),
 			'story'      => get_theme_mod( 'cs_news_story_url', 'https://cricketsansar.com/cricket-news/{slug}' ),
+			// Open stories on this site (the News page's story view) instead of the news site.
+			'local'      => (bool) get_theme_mod( 'cs_news_local', true ),
 			// "View All Stories": the store's News page when there is one.
 			'all'        => get_theme_mod( 'cs_news_all_url', '' ) ? get_theme_mod( 'cs_news_all_url' ) : cs_page_url( 'news', 'https://cricketsansar.com/cricket-news' ),
 			'categories' => get_theme_mod( 'cs_news_categories', '' ),
@@ -52,7 +54,7 @@ function cs_news_items() {
 	}
 
 	$stored = get_option( CS_NEWS_OPTION );
-	$key    = md5( $settings['api'] . '|' . $settings['categories'] );
+	$key    = md5( $settings['api'] . '|' . $settings['categories'] . '|' . (int) $settings['local'] );
 
 	if ( ! is_array( $stored ) || ! isset( $stored['key'] ) || $stored['key'] !== $key ) {
 		// First run, or the source changed: fetch now (once).
@@ -73,7 +75,7 @@ function cs_news_items() {
 function cs_news_refresh() {
 	$settings = cs_news_settings();
 	$stored   = get_option( CS_NEWS_OPTION );
-	$key      = md5( $settings['api'] . '|' . $settings['categories'] );
+	$key      = md5( $settings['api'] . '|' . $settings['categories'] . '|' . (int) $settings['local'] );
 
 	$args = array(
 		'per_page' => 4,
@@ -139,8 +141,10 @@ function cs_news_item( $post, $settings ) {
 		return trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' ) );
 	};
 
-	// Public address on cricketsansar.com; the API reports its own domain.
-	$url = $settings['story'] ? str_replace( '{slug}', rawurlencode( $post['slug'] ), $settings['story'] ) : ( isset( $post['link'] ) ? $post['link'] : '' );
+	// Public address on cricketsansar.com (the API reports its own domain),
+	// and where the store links to: its own story page, or that address.
+	$source = $settings['story'] ? str_replace( '{slug}', rawurlencode( $post['slug'] ), $settings['story'] ) : ( isset( $post['link'] ) ? $post['link'] : '' );
+	$url    = $settings['local'] && function_exists( 'cs_news_story_url' ) ? cs_news_story_url( $post['slug'] ) : $source;
 
 	// Photo for cards (large) and a smaller one for list thumbnails.
 	$image = '';
@@ -185,6 +189,8 @@ function cs_news_item( $post, $settings ) {
 	return array(
 		'title'     => $decode( $post['title']['rendered'] ),
 		'url'       => esc_url_raw( $url ),
+		'source'    => esc_url_raw( $source ),
+		'slug'      => sanitize_title( $post['slug'] ),
 		'category'  => $category,
 		'excerpt'   => wp_trim_words( $decode( isset( $post['excerpt']['rendered'] ) ? $post['excerpt']['rendered'] : '' ), 18 ),
 		'image_url' => esc_url_raw( $image ),
@@ -205,7 +211,7 @@ function cs_news_register_customizer( $wp_customize ) {
 		'cs_news',
 		array(
 			'title'       => __( 'News from cricketsansar.com', 'cricketsansar' ),
-			'description' => __( 'The home page newsroom shows the latest stories from the Cricket Sansar news site and links to them there. Updates every 15 minutes.', 'cricketsansar' ),
+			'description' => __( 'The home page newsroom and the News page show the latest stories from the Cricket Sansar news site. Stories open on this site (the original stays the official copy for search engines) or on the news site. Updates every 15 minutes.', 'cricketsansar' ),
 			'priority'    => 48,
 		)
 	);
@@ -213,7 +219,8 @@ function cs_news_register_customizer( $wp_customize ) {
 	$fields = array(
 		'cs_news_enabled'    => array( __( 'Show stories from the news site (off: this site’s own posts)', 'cricketsansar' ), 'checkbox', true, 'rest_sanitize_boolean' ),
 		'cs_news_api'        => array( __( 'News site WordPress address', 'cricketsansar' ), 'url', 'https://wordpress-api.cricketsansar.com', 'esc_url_raw' ),
-		'cs_news_story_url'  => array( __( 'Story link ({slug} is replaced with the story)', 'cricketsansar' ), 'text', 'https://cricketsansar.com/cricket-news/{slug}', 'sanitize_text_field' ),
+		'cs_news_local'      => array( __( 'Open stories on this site (off: on the news site)', 'cricketsansar' ), 'checkbox', true, 'rest_sanitize_boolean' ),
+		'cs_news_story_url'  => array( __( 'Story address on the news site ({slug} is replaced with the story)', 'cricketsansar' ), 'text', 'https://cricketsansar.com/cricket-news/{slug}', 'sanitize_text_field' ),
 		'cs_news_all_url'    => array( __( '"View All Stories" link (empty: the News page)', 'cricketsansar' ), 'url', '', 'esc_url_raw' ),
 		'cs_news_categories' => array( __( 'Only these category IDs (comma separated, empty for all)', 'cricketsansar' ), 'text', '', 'sanitize_text_field' ),
 	);
