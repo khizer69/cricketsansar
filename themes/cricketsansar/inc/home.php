@@ -666,13 +666,35 @@ function cs_posts_page_url() {
 }
 
 /**
- * Stories for the newsroom section: the four latest published posts. A post
- * without a featured image uses one of the bundled design photos. The
- * stories from the design are shown only while there are no posts at all.
+ * Stories for the newsroom section, in this order of preference:
+ * 1. the latest stories from the Cricket Sansar news site (inc/newsfeed.php),
+ *    which open on cricketsansar.com;
+ * 2. this site's four latest published posts (a post without a featured image
+ *    uses one of the bundled design photos);
+ * 3. the stories from the design, only while there is nothing else.
  *
- * @return array{items: array, more: string} "more" is '' when there is no posts page.
+ * @return array{items: array, more: string} "more" is '' when there is no page to link to.
  */
 function cs_home_stories() {
+	$news = function_exists( 'cs_news_items' ) ? cs_news_items() : array();
+	if ( $news ) {
+		$photos = array( 'story-lead.jpg', 'story-1.jpg', 'story-2.jpg', 'story-3.jpg' );
+		$items  = array();
+		foreach ( $news as $i => $story ) {
+			$items[] = $story + array(
+				'image_id' => 0,
+				'image'    => $story['image_url'] ? '' : $photos[ $i % 4 ],
+			);
+		}
+		return apply_filters(
+			'cs_home_stories',
+			array(
+				'items' => $items,
+				'more'  => cs_news_settings()['all'],
+			)
+		);
+	}
+
 	$query = new WP_Query(
 		array(
 			'post_type'           => 'post',
@@ -749,13 +771,16 @@ function cs_home_stories() {
 }
 
 /**
- * Print a story image: the post's featured image or a bundled design photo.
+ * Print a story image: the news site's photo, the post's featured image or a
+ * bundled design photo.
  *
  * @param array  $story Story from cs_home_stories().
  * @param string $size  Image size for featured images.
  */
 function cs_home_story_image( $story, $size ) {
-	if ( $story['image_id'] ) {
+	if ( ! empty( $story['image_url'] ) ) {
+		printf( '<img src="%s" alt="" loading="lazy" decoding="async">', esc_url( $story['image_url'] ) );
+	} elseif ( $story['image_id'] ) {
 		echo wp_get_attachment_image( $story['image_id'], $size, false, array( 'alt' => '' ) );
 	} elseif ( $story['image'] ) {
 		printf( '<img src="%s" alt="" loading="lazy" decoding="async">', esc_url( cs_img( $story['image'] ) ) );
